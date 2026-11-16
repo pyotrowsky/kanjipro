@@ -449,7 +449,7 @@
 1771673977836,1771673977836,持つ,持つ,,,持[も]つ,もつ,もつ,motsu,"trzymać, chwycić, nieść",1,4,1-4,4,持,,triple_cards,Doki Doki1-4 female_voice newVersion
 1771673977839,1771673977839,使う,使う,,,使[つか]う,つかう,つかう,tsukau,używać,1,4,1-4,4,使,,triple_cards,AIrefactored Doki Doki1-4 female_voice newVersion
 1771673977840,1771673977840,死ぬ,死ぬ,,,死[し]ぬ,しぬ,しぬ,shinu,umierać,1,4,1-4,4,死,,triple_cards,AIfixed Doki Doki1-4 female_voice newVersion verifyAudio
-1771673977841,1771673977841,持ってくる,持ってくる,,,持[も]ってくる,もってくる,もってくる,mottekuru,przynieść,1,4,1-4,4,持,,triple_cards,Doki Doki1-4 female_voice newVersion
+1771673977841,1771673977841,持ってくる,持ってくる,,,持[も]ってくる,もってくる,もってくる,mottekuru,przynieść,1,4,1-4,4,持,,triple_cards,Doki Doki1-4 female_voice leech newVersion
 1771673977842,1771673977842,出かける,出かける,,,出[で]かける,でかける,でかける,dekakeru,wychodzić (w jakimś celu),1,4,1-4,4,出,,triple_cards,AIrefactored Doki Doki1-4 female_voice leech newVersion
 1771673977844,1771673977844,お土産,お土産,,,お土産[みやげ],おみやげ,おみやげ,omiyage,pamiątka z podróży,1,4,1-4,4,土,産,triple_cards,AIrefactored Doki Doki1-4 female_voice newVersion
 1771673977846,1771673977846,荷物,荷物,,,荷[に]物[もつ],にもつ,にもつ,nimotsu,bagaż,1,4,1-4,4,物,荷,triple_cards,AIrefactored Doki Doki1-4 female_voice newVersion
@@ -631,7 +631,7 @@
 1775895062105,1775895062105,大人,大人,,,大人[おとな],おとな,おとな,otona,dorosły,1,5,1-5,5,大 人,,triple_cards,Doki Doki1-5 male_voice
 1775895062106,1775895062106,もう元気,もう元気,,,もう元[げん]気[き],もうげんき,もうげんき,mou genki,"już zdrowy, już dobrze",1,5,1-5,5,元 気,,triple_cards,AIrefactored Doki Doki1-5 male_voice
 1775899943443,1775899943443,性別,性別,,,性[せい]別[べつ],せいべつ,せいべつ,seibetsu,płeć,1,5,1-5,5,別,性,triple_cards,AIrefactored Doki Doki1-5 female_voice
-1775899943444,1775899943444,年,年,,,年[とし],とし,とし,toshi,wiek,1,5,1-5,5,年,,triple_cards,Doki Doki1-5 female_voice
+1775899943444,1775899943444,年,年,,,年[とし],とし,とし,toshi,wiek,1,5,1-5,5,年,,triple_cards,Doki Doki1-5 female_voice leech
 1775899943453,1775899943453,畜生,畜生,,,畜[ちく]生[しょう],ちくしょう,ちくしょう,chikushou,cholera (przekleństwo),1,5,1-5,5,生,畜,triple_cards,AIrefactored Doki Doki1-5 female_voice
 1775899943454,1775899943454,痛い,痛い,,,痛[いた]い,いたい,いたい,itai,boleć / bolesny,1,5,1-5,5,痛,,triple_cards,Doki Doki1-5 female_voice
 1775899943461,1775899943461,旨味,旨味,,,旨[うま]味[み],うまみ,うまみ,umami,umami (jeden z pięciu smaków),1,5,1-5,5,味,旨,triple_cards,AIrefactored Doki Doki1-5 female_voice
@@ -805,7 +805,7 @@
 1781597269861,1781597269861,小銭,小銭,,,小[こ]銭[ぜに],こぜに,こぜに,kozeni,drobne,2,9,2-9,9,小,銭,triple_cards_new,Doki Doki2-9
 1781597269863,1781597269863,両替,両替,,,両[りょう]替[がえ],りょうがえ,りょうがえ,ryōgae,wymiana waluty,2,9,2-9,9,両,替,triple_cards_new,Doki Doki2-9
 1781597269864,1781597269864,送金,送金,,,送[そう]金[きん],そうきん,そうきん,sōkin,"przekaz pieniężny, przelew",2,9,2-9,9,金,送,triple_cards_new,Doki Doki2-9
-1781597269865,1781597269865,貯金,貯金,,,貯[ちょ]金[きん],ちょきん,ちょきん,chokin,"oszczędności, oszczędzanie pieniędzy",2,9,2-9,9,金,貯,triple_cards_new,Doki Doki2-9
+1781597269865,1781597269865,貯金,貯金,,,貯[ちょ]金[きん],ちょきん,ちょきん,chokin,"oszczędności, oszczędzanie pieniędzy",2,9,2-9,9,金,貯,triple_cards_new,Doki Doki2-9 leech
 1781597269866,1781597269866,口座,口座,,,口[こう]座[ざ],こうざ,こうざ,kōza,konto bankowe,2,9,2-9,9,口,座,triple_cards_new,Doki Doki2-9
 1781597269867,1781597269867,無駄遣い,無駄遣い,,,無[む]駄[だ]遣[づか]い,むだづかい,むだづかい,mudazukai,"marnowanie pieniędzy, rozrzutność",2,9,2-9,9,無,駄 遣,triple_cards_new,Doki Doki2-9 leech
 1781597269868,1781597269868,銀行カード,銀行カード,,,銀[ぎん]行[こう]カード,ぎんこうカード,ぎんこうかーど,ginkō kādo,karta bankowa,2,9,2-9,9,行,銀,triple_cards_new,Doki Doki2-9
@@ -965,7 +965,7 @@
 1781614251703,1781614251703,販売機,販売機,,,販[はん]売[ばい]機[き],はんばいき,はんばいき,hanbaiki,automat,2,13,2-13,13,売,販 機,triple_cards_new,Doki Doki2-13
 1781614251704,1781614251704,有効化,有効化,,,有[ゆう]効[こう]化[か],ゆうこうか,ゆうこうか,yūkōka,aktywacja,2,13,2-13,13,有,効 化,triple_cards_new,Doki Doki2-13
 1781614251705,1781614251705,小麦粉,小麦粉,,,小[こ]麦[むぎ]粉[こ],こむぎこ,こむぎこ,komugiko,mąka,2,13,2-13,13,小,麦 粉,triple_cards_new,Doki Doki2-13
-1781614251709,1781614251709,熱心,熱心,,,熱[ねっ]心[しん],ねっしん,ねっしん,nesshin,entuzjastyczny,2,13,2-13,13,心,熱,triple_cards_new,Doki Doki2-13
+1781614251709,1781614251709,熱心,熱心,,,熱[ねっ]心[しん],ねっしん,ねっしん,nesshin,entuzjastyczny,2,12,2-12,12,心,熱,triple_cards_new,Doki Doki2-12 Doki2-13
 1781614251710,1781614251710,不真面目,不真面目,,,不[ふ]真[ま]面[じ]目[め],ふまじめ,ふまじめ,fumajime,lekkomyślny,2,13,2-13,13,不 真 目,面,triple_cards_new,Doki Doki2-13
 1781614251711,1781614251711,集める,集める,,,集[あつ]める,あつめる,あつめる,atsumeru,zbierać,2,13,2-13,13,集,,triple_cards_new,Doki Doki2-13
 1781614251712,1781614251712,動く,動く,,,動[うご]く,うごく,うごく,ugoku,ruszać się,2,13,2-13,13,動,,triple_cards_new,Doki Doki2-13
@@ -1118,7 +1118,7 @@
 1782830964954,1782830964954,木製,木製,,,木[もく]製[せい],もくせい,もくせい,mokusei,drewniany,1,4,1-4,4,木,製,triple_cards_new,Doki Doki1-4
 1782830964955,1782830964955,現金,現金,,,現[げん]金[きん],げんきん,げんきん,genkin,gotówka,1,4,1-4,4,金,現,triple_cards_new,Doki Doki1-4
 1782830964956,1782830964956,金星,金星,,,金[きん]星[せい],きんせい,きんせい,kinsei,Wenus,1,4,1-4,4,金,星,triple_cards_new,Doki Doki1-4
-1782830964957,1782830964957,土地,土地,,,土[と]地[ち],とち,とち,tochi,ziemia / grunt,1,4,1-4,4,土 地,,triple_cards_new,Doki Doki1-4
+1782830964957,1782830964957,土地,土地,,,土[と]地[ち],とち,とち,tochi,ziemia / grunt,1,4,1-4,4,土 地,,triple_cards_new,Doki Doki1-4 leech
 1782830964958,1782830964958,土星,土星,,,土[ど]星[せい],どせい,どせい,dosei,Saturn,1,4,1-4,4,土,星,triple_cards_new,Doki Doki1-4
 1782830964959,1782830964959,国土,国土,,,国[こく]土[ど],こくど,こくど,kokudo,terytorium kraju,1,4,1-4,4,国 土,,triple_cards_new,Doki Doki1-4
 1782830964960,1782830964960,日の出,日の出,,,日[ひ]の出[で],ひので,ひので,hinode,wschód słońca,1,4,1-4,4,日 出,,triple_cards_new,Doki Doki1-4
@@ -1208,7 +1208,7 @@
 1783158087618,1783158087618,心配する,心配する,,,心[しん]配[ぱい]する,しんぱいする,しんぱいする,shinpai suru,"martwić się / niepokoić się (na zapas, problem jeszcze nie ma miejsca)",2,7,2-7,7,心,配,triple_cards_new,Doki Doki2-7
 1783158087619,1783158087619,恋人,恋人,,,恋[こい]人[びと],こいびと,こいびと,koibito,chłopak / dziewczyna / partner (w związku),2,7,2-7,7,人,恋,triple_cards_new,Doki Doki2-7
 1783158087621,1783158087621,丁寧に話す,丁寧に話す,,,丁[てい]寧[ねい]に話[はな]す,ていねいにはなす,ていねいにはなす,teinei ni hanasu,mówić uprzejmie / grzecznie,2,7,2-7,7,話,丁 寧,triple_cards_new,Doki Doki2-7
-1783158087625,1783158087625,願い事,願い事,,,願[ねが]い事[ごと],ねがいごと,ねがいごと,negaigoto,życzenie / prośba (do bóstwa lub gwiazd),2,7,2-7,7,事,願,triple_cards_new,Doki Doki2-7
+1783158087625,1783158087625,願い事,願い事,,,願[ねが]い事[ごと],ねがいごと,ねがいごと,negaigoto,życzenie / prośba (do bóstwa lub gwiazd),2,7,2-7,7,事,願,triple_cards_new,Doki Doki2-7 leech
 1783158087627,1783158087627,行事,行事,,,行[ぎょう]事[じ],ぎょうじ,ぎょうじ,gyōji,wydarzenie / uroczystość / impreza tradycyjna,2,7,2-7,7,行 事,,triple_cards_new,Doki Doki2-7
 1783158087628,1783158087628,両側,両側,,,両[りょう]側[がわ],りょうがわ,りょうがわ,ryōgawa,obie strony / po obu stronach,2,7,2-7,7,両,側,triple_cards_new,Doki Doki2-7
 1783158087629,1783158087629,天の川,天の川,,,天[あま]の川[がわ],あまのがわ,あまのがわ,Amanogawa,Droga Mleczna,2,7,2-7,7,天 川,,triple_cards_new,Doki Doki2-7
@@ -1756,3 +1756,22 @@
 1794047526795,1794047526795,行われる,行われる,,,行[おこな]われる,おこなわれる,おこなわれる,okonawareru,"odbywać się, być przeprowadzanym",2,12,2-12,12,行,,triple_cards_new,AICreated Doki Doki2-12
 1794047526798,1794047526798,獅子,獅子,,,獅[し]子[し],しし,しし,shishi,"lew, ceremonialny lew",2,12,2-12,12,子,獅,triple_cards_new,AICreated Doki Doki2-12
 1794047526800,1794047526800,ユネスコの無形文化遺産,ユネスコの無形文化遺産,,,ユネスコの無[む]形[けい]文[ぶん]化[か]遺[い]産[さん],ユネスコのむけいぶんかいさん,ゆねすこのむけいぶんかいさん,Yunesuko no mukei bunka isan,niematerialne dziedzictwo kulturowe UNESCO,2,12,2-12,12,無 文,形 化 遺 産,triple_cards_new,AICreated Doki Doki2-12
+1794065999038,1794065999038,日常,日常,,,日[にち]常[じょう],にちじょう,にちじょう,nichijou,"codzienność, życie codzienne, codzienny",2,12,2-12,12,日,常,triple_cards_new,AICreated Doki Doki2-12
+1794484363225,1794484363225,領地,領地,,,領[りょう]地[ち],りょうち,りょうち,ryouchi,"terytorium, posiadłość ziemska",2,13,2-13,13,地,領,triple_cards_new,AICreated Doki Doki2-13
+1794484363226,1794484363226,心理学,心理学,,,心[しん]理[り]学[がく],しんりがく,しんりがく,shinrigaku,psychologia,2,13,2-13,13,心 理 学,,triple_cards_new,AICreated Doki Doki2-13
+1794484363227,1794484363227,小鳥,小鳥,,,小[こ]鳥[とり],ことり,ことり,kotori,"mały ptak, ptaszek",2,13,2-13,13,小 鳥,,triple_cards_new,AICreated Doki Doki2-13
+1794484363228,1794484363228,不死鳥,不死鳥,,,不[ふ]死[し]鳥[ちょう],ふしちょう,ふしちょう,fushichou,feniks,2,13,2-13,13,不 死 鳥,,triple_cards_new,AICreated Doki Doki2-13
+1794484363229,1794484363229,空,空,,,空[そら],そら,そら,sora,niebo,2,13,2-13,13,空,,triple_cards_new,AICreated Doki Doki2-13
+1794484363230,1794484363230,空,空,,,空[から],から,から,kara,"pusty, bez zawartości",2,13,2-13,13,空,,triple_cards_new,AICreated Doki Doki2-13
+1794484363231,1794484363231,空間,空間,,,空[くう]間[かん],くうかん,くうかん,kuukan,przestrzeń,2,13,2-13,13,空 間,,triple_cards_new,AICreated Doki Doki2-13
+1794484363232,1794484363232,香港,香港,,,香港[ホンコン],ホンコン,ほんこん,Honkon,Hongkong,2,13,2-13,13,港,香,triple_cards_new,AICreated Doki Doki2-13
+1794484363233,1794484363233,着,着,,,着[ちゃく],ちゃく,ちゃく,chaku,"licznik ubrań, przybycie",2,13,2-13,13,着,,triple_cards_new,AICreated Doki Doki2-13
+1794484363234,1794484363234,上着,上着,,,上[うわ]着[ぎ],うわぎ,うわぎ,uwagi,"kurtka, okrycie wierzchnie",2,13,2-13,13,上 着,,triple_cards_new,AICreated Doki Doki2-13
+1794484363235,1794484363235,落ち着く,落ち着く,,,落[お]ち着[つ]く,おちつく,おちつく,ochitsuku,"uspokajać się, być spokojnym, zadomowić się",2,13,2-13,13,着,落,triple_cards_new,AICreated Doki Doki2-13
+1794484363236,1794484363236,飲み物,飲み物,,,飲[の]み物[もの],のみもの,のみもの,nomimono,napój,2,13,2-13,13,飲 物,,triple_cards_new,AICreated Doki Doki2-13
+1794484363237,1794484363237,海上,海上,,,海[かい]上[じょう],かいじょう,かいじょう,kaijou,"na morzu, powierzchnia morza",2,13,2-13,13,海 上,,triple_cards_new,AICreated Doki Doki2-13
+1794484363238,1794484363238,海洋,海洋,,,海[かい]洋[よう],かいよう,かいよう,kaiyou,"ocean, morze w szerokim znaczeniu",2,13,2-13,13,海 洋,,triple_cards_new,AICreated Doki Doki2-13
+1794484363239,1794484363239,海水,海水,,,海[かい]水[すい],かいすい,かいすい,kaisui,woda morska,2,13,2-13,13,海 水,,triple_cards_new,AICreated Doki Doki2-13
+1794484363240,1794484363240,海老,海老,,,海老[えび],えび,えび,ebi,krewetka,2,13,2-13,13,海,老,triple_cards_new,AICreated Doki Doki2-13
+1794484363241,1794484363241,悪人,悪人,,,悪[あく]人[にん],あくにん,あくにん,akunin,"zły człowiek, złoczyńca",2,13,2-13,13,悪 人,,triple_cards_new,AICreated Doki Doki2-13
+1794652321932,1794652321932,背中,背中,,,背[せ]中[なか],せなか,せなか,senaka,plecy,2,12,2-12,12,中,背,triple_cards_new,AICreated Doki Doki2-12

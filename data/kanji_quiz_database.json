@@ -4,15 +4,15 @@
     "name": "WSJJ Kanji.pro database",
     "source": "Anki exports in imports/",
     "kanji_count": 272,
-    "vocabulary_entries": 1757,
-    "source_vocabulary_notes": 1756,
-    "vocabulary_source_total": 3016,
-    "vocabulary_excluded_no_tracked_kanji": 1260,
+    "vocabulary_entries": 1776,
+    "source_vocabulary_notes": 1775,
+    "vocabulary_source_total": 3037,
+    "vocabulary_excluded_no_tracked_kanji": 1262,
     "slash_combined_notes_split": 1,
     "quiz_lessons": 18,
     "cleaned_vocabulary_records": 64,
     "ambiguous_surface_multiple_readings": 15,
-    "source_max_modified": 1794048275,
+    "source_max_modified": 1794739894,
     "rules": {
       "knownKanji_field": "ignored",
       "course_kanji_source": "imports/kanji.csv only",
@@ -118,7 +118,7 @@
       "lesson": "2-12",
       "lesson_order": 12,
       "kanji_count": 15,
-      "vocabulary_source_count": 146
+      "vocabulary_source_count": 149
     },
     {
       "book": 2,
@@ -126,7 +126,7 @@
       "lesson": "2-13",
       "lesson_order": 13,
       "kanji_count": 15,
-      "vocabulary_source_count": 49
+      "vocabulary_source_count": 65
     },
     {
       "book": 3,
@@ -3030,8 +3030,8 @@
       "audio": "[sound:hypertts-386a6eb4bd2bef9a8b182fb941d0323d2d183c8cdbd07e7939ce8e21.mp3]",
       "audio_onyomi": "[sound:hypertts-b664d3fca61ef4c19db995897d6eaf7f48d8a4e8dc68c987d5c293c5.mp3]",
       "audio_kunyomi": "[sound:hypertts-47a1de9f0c7652a8d487908c0cff7770daabd47def5b5efd18dfed4b.mp3]",
-      "source_tags": "Doki Doki2-7 Kanji",
-      "last_modified": 1793287306
+      "source_tags": "Doki Doki2-7 Kanji leech",
+      "last_modified": 1794060093
     },
     {
       "note_id": "1781521728448",
@@ -5928,8 +5928,8 @@
       "audio": "[sound:hypertts-7120ead8be524d769009f12b1cc185f9352b81911b975fcd418f1714.mp3]",
       "audio_onyomi": "[sound:hypertts-2d8100b8b310d9a40eadd6606015065c9ede5b8ab5bfebd840f84c58.mp3]",
       "audio_kunyomi": "[sound:hypertts-07fd88f133e75278d58d78b3f8bd42b84996ba27601c0d1c6928d4a0.mp3]",
-      "source_tags": "Doki Doki2-12 Kanji weryfikacja",
-      "last_modified": 1794046487
+      "source_tags": "Doki Doki2-12 Kanji",
+      "last_modified": 1794434818
     },
     {
       "note_id": "1781679839119",
@@ -40422,8 +40422,8 @@
       "audio_dictionary": "[sound:持ってくる_モッテク＼ル_4_NHK-2016.mp3]",
       "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">モ</span><span style=\"\"box-shadow: inset -2px 2px 0 0px #FF6633;\"\">ッテク</span><span style=\"\"box-shadow: inset 0px -2px 0 0px #FF6633;\"\">ル</span> <span class=\"\"pitch_number\"\">4</span>\"",
       "source_note_type": "triple_cards",
-      "source_tags": "Doki Doki1-4 female_voice newVersion",
-      "last_modified": 1775147485,
+      "source_tags": "Doki Doki1-4 female_voice leech newVersion",
+      "last_modified": 1794321797,
       "needs_surface_review": false
     },
     {
@@ -52652,8 +52652,8 @@
       "audio_dictionary": "[sound:年_トシ＼_2_NHK-2016.mp3]",
       "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">ト</span><span style=\"\"box-shadow: inset -2px 2px 0 0px #FF6633;\"\">シ</span> <span class=\"\"pitch_number\"\">2</span>\"",
       "source_note_type": "triple_cards",
-      "source_tags": "Doki Doki1-5 female_voice",
-      "last_modified": 1791198877,
+      "source_tags": "Doki Doki1-5 female_voice leech",
+      "last_modified": 1794388006,
       "needs_surface_review": false
     },
     {
@@ -64512,8 +64512,8 @@
       "audio_dictionary": "[sound:貯金_チョキン━_0_NHK-2016.mp3]",
       "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">チョ</span><span style=\"\"box-shadow: inset 0px 2px 0 0px #FF6633;\"\">キン</span> <span class=\"\"pitch_number\"\">0</span>\"",
       "source_note_type": "triple_cards_new",
-      "source_tags": "Doki Doki2-9",
-      "last_modified": 1781597854,
+      "source_tags": "Doki Doki2-9 leech",
+      "last_modified": 1794739894,
       "needs_surface_review": false
     },
     {
@@ -75344,9 +75344,9 @@
       "romaji": "nesshin",
       "polish": "entuzjastyczny",
       "book": 2,
-      "chapter": 13,
-      "lesson": "2-13",
-      "lesson_order": 13,
+      "chapter": 12,
+      "lesson": "2-12",
+      "lesson_order": 12,
       "all_kanji": [
         "熱",
         "心"
@@ -75368,8 +75368,8 @@
       "audio_dictionary": "[sound:熱心_ネ＼ッシン_1_NHK-2016.mp3] [sound:熱心_ネッシ＼ン_3_NHK-2016.mp3]",
       "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px 2px 0 0px #FF6633;\"\">ネ</span><span style=\"\"box-shadow: inset 0px -2px 0 0px #FF6633;\"\">ッシン</span> <span class=\"\"pitch_number\"\">1</span>, <span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">ネ</span><span style=\"\"box-shadow: inset -2px 2px 0 0px #FF6633;\"\">ッシ</span><span style=\"\"box-shadow: inset 0px -2px 0 0px #FF6633;\"\">ン</span> <span class=\"\"pitch_number\"\">3</span>\"",
       "source_note_type": "triple_cards_new",
-      "source_tags": "Doki Doki2-13",
-      "last_modified": 1781614709,
+      "source_tags": "Doki Doki2-12 Doki2-13",
+      "last_modified": 1794482978,
       "needs_surface_review": false
     },
     {
@@ -83621,11 +83621,11 @@
       "notes": "przyrostek (sufiks). Dodawany do nazw własnych mórz, np. 日本海 (Morze Japońskie), 地中海 (Morze Śródziemne). Samodzielnie czytane jako うみ (umi).",
       "audio": "[sound:hypertts-0c1e5af48ad4b3e7ff9f34e3078853ec8f415ffe22f7dc17983f820c.mp3]",
       "example_audio": "[sound:hypertts-7ba9ebee06deb7473e6a2a3ff91ac9698366f622fdf0c63fe6dacd45.mp3]",
-      "audio_dictionary": "[sound:海_ウ＼ミ_1_NHK-2016.mp3] [sound:海_ウ＼ミオ_1_NHK-2016.mp3]",
+      "audio_dictionary": "",
       "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px 2px 0 0px #FF6633;\"\">ウ</span><span style=\"\"box-shadow: inset 0px -2px 0 0px #FF6633;\"\">ミ</span> <span class=\"\"pitch_number\"\">1</span>, <span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">ワ</span><span style=\"\"box-shadow: inset 0px 2px 0 0px #FF6633;\"\">タ</span> <span class=\"\"pitch_number\"\">0</span>\"",
       "source_note_type": "triple_cards_new",
       "source_tags": "Doki Doki2-13",
-      "last_modified": 1781696818,
+      "last_modified": 1794434811,
       "needs_surface_review": false
     },
     {
@@ -84164,14 +84164,14 @@
       "example_pl": "Dzisiejsza pogoda jest najgorsza (koszmarna).",
       "verb_form_affirmative": "",
       "verb_form_negative": "",
-      "notes": "na-adj (na-przymiotnik) / rzeczownik. Oznacza coś w absolutnie najgorszym stanie. Złożenie: najbardziej (最) i zły (悪). W slangu używane jako wykrzyknik &quot;Masakra!&quot;.",
+      "notes": "\"na-adj (na-przymiotnik) / rzeczownik. Oznacza coś w absolutnie najgorszym stanie. Złożenie: najbardziej (最) i zły (悪). W slangu używane jako wykrzyknik \"\"Masakra!\"\".\"",
       "audio": "[sound:hypertts-7826e393e35297e051653ba82c21aef29a0608278146b5c01a501eda.mp3]",
       "example_audio": "[sound:hypertts-10fd8f0dc6562b02de76982bd9c0a2484557b2cf3b33e7064b7d7a25.mp3]",
       "audio_dictionary": "[sound:最悪_サイアク━_0_NHK-2016.mp3]",
       "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">サ</span><span style=\"\"box-shadow: inset 0px 2px 0 0px #FF6633;\"\">イアク</span> <span class=\"\"pitch_number\"\">0</span>\"",
       "source_note_type": "triple_cards_new",
       "source_tags": "Doki Doki2-13",
-      "last_modified": 1781696834,
+      "last_modified": 1794434582,
       "needs_surface_review": false
     },
     {
@@ -85420,8 +85420,8 @@
       "audio_dictionary": "[sound:土地_トチ━_0_NHK-2016.mp3]",
       "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">ト</span><span style=\"\"box-shadow: inset 0px 2px 0 0px #FF6633;\"\">チ</span> <span class=\"\"pitch_number\"\">0</span>\"",
       "source_note_type": "triple_cards_new",
-      "source_tags": "Doki Doki1-4",
-      "last_modified": 1782831505,
+      "source_tags": "Doki Doki1-4 leech",
+      "last_modified": 1794241555,
       "needs_surface_review": false
     },
     {
@@ -91379,8 +91379,8 @@
       "audio_dictionary": "[sound:願い事_ネカ゚イコ゚ト━_0_NHK-2016.mp3] [sound:願い事_ネカ゚イコ゚ト＼_5_NHK-2016.mp3]",
       "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">ネ</span><span style=\"\"box-shadow: inset 0px 2px 0 0px #FF6633;\"\">カ<span style=\"\"color: red;\"\">°</span>イコ<span style=\"\"color: red;\"\">°</span>ト</span> <span class=\"\"pitch_number\"\">0</span>, <span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">ネ</span><span style=\"\"box-shadow: inset -2px 2px 0 0px #FF6633;\"\">カ<span style=\"\"color: red;\"\">°</span>イコ<span style=\"\"color: red;\"\">°</span>ト</span> <span class=\"\"pitch_number\"\">5</span>\"",
       "source_note_type": "triple_cards_new",
-      "source_tags": "Doki Doki2-7",
-      "last_modified": 1783158519,
+      "source_tags": "Doki Doki2-7 leech",
+      "last_modified": 1794239873,
       "needs_surface_review": false
     },
     {
@@ -126944,11 +126944,11 @@
       "notes": "Czasownik gr. 1, nieprzechodni. Używany o zdarzeniach i problemach. Nie mylić z 起こす, czyli budzić lub powodować.",
       "audio": "[sound:hypertts-7044a9f929b91d9cb4de25c2b7bf6f22d07b7d4a8ec5f15aa638c97a.mp3]",
       "example_audio": "[sound:hypertts-f6be44249b4e745094e513d51c3cddb7b7953384f0d9689e83daedd1.mp3]",
-      "audio_dictionary": "[sound:起こる_オコ＼ル_2_nhk-2016.mp3]",
+      "audio_dictionary": "[sound:起こる_オコ＼ル_2_NHK-2016.mp3]",
       "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">オ</span><span style=\"\"box-shadow: inset -2px 2px 0 0px #FF6633;\"\">コ</span><span style=\"\"box-shadow: inset 0px -2px 0 0px #FF6633;\"\">ル</span> <span class=\"\"pitch_number\"\">2</span>\"",
       "source_note_type": "triple_cards_new",
       "source_tags": "AICreated Doki Doki2-12",
-      "last_modified": 1793786334,
+      "last_modified": 1794500061,
       "needs_surface_review": false
     },
     {
@@ -127273,11 +127273,11 @@
       "notes": "Wyrażenie z nieregularnym czasownikiem くる. Używane, gdy ktoś przyprowadza osobę w kierunku mówiącego lub miejsca odniesienia.",
       "audio": "[sound:hypertts-7a632c2c9bef3fabacc3c2ea99e393c473257edc457c698fadb49d39.mp3]",
       "example_audio": "[sound:hypertts-fb7a398977d0a0ee79e8aa1886f877b0e44dba9059dd72128d0e1c58.mp3]",
-      "audio_dictionary": "[sound:連れてくる_ツレテクル_taas.mp3]",
+      "audio_dictionary": "[sound:連れてくる_ツレテクル_TAAS.mp3]",
       "pitch_accent_html": "",
       "source_note_type": "triple_cards_new",
       "source_tags": "AICreated Doki Doki2-12",
-      "last_modified": 1793786343,
+      "last_modified": 1794500105,
       "needs_surface_review": false
     },
     {
@@ -128745,6 +128745,1222 @@
       "source_note_type": "triple_cards_new",
       "source_tags": "AICreated Doki Doki2-12",
       "last_modified": 1794048204,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794065999038",
+      "source_note_id": "1794065999038",
+      "surface": "日常",
+      "display_surface": "日常",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "日[にち]常[じょう]",
+      "furigana_segments": [
+        {
+          "text": "日",
+          "reading": "にち",
+          "kanji": [
+            "日"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 4,
+          "hide_from_lesson": "1-4"
+        },
+        {
+          "text": "常",
+          "reading": "じょう",
+          "kanji": [
+            "常"
+          ],
+          "always_show_furigana": true,
+          "hide_from_lesson_order": null,
+          "hide_from_lesson": null
+        }
+      ],
+      "reading": "にちじょう",
+      "accepted_readings": [
+        "にちじょう"
+      ],
+      "romaji": "nichijou",
+      "polish": "codzienność, życie codzienne, codzienny",
+      "book": 2,
+      "chapter": 12,
+      "lesson": "2-12",
+      "lesson_order": 12,
+      "all_kanji": [
+        "日",
+        "常"
+      ],
+      "tracked_kanji": [
+        "日"
+      ],
+      "untracked_kanji": [
+        "常"
+      ],
+      "example_furigana": "日[にち] 常[じょう] 生[せい] 活[かつ]で 日[に] 本[ほん] 語[ご]を 使[つか]います。",
+      "example_plain": "日常生活で日本語を使います。",
+      "example_pl": "Używam japońskiego w życiu codziennym.",
+      "verb_form_affirmative": "",
+      "verb_form_negative": "",
+      "notes": "Rzeczownik. Często występuje w wyrażeniu 日常生活 oznaczającym życie codzienne.",
+      "audio": "[sound:hypertts-d18a7f226ccb83d2bfe8c016366767d748fb2206cdc9f72516d7179a.mp3]",
+      "example_audio": "[sound:hypertts-98f80436d6dbcc32d5aa1e5070aac2cc06ec3b02235e5995b0baeeb3.mp3]",
+      "audio_dictionary": "[sound:日常_ニチジョー━_0_nhk-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">ニ</span><span style=\"\"box-shadow: inset 0px 2px 0 0px #FF6633;\"\">チジョー</span> <span class=\"\"pitch_number\"\">0</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-12",
+      "last_modified": 1794066062,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794484363225",
+      "source_note_id": "1794484363225",
+      "surface": "領地",
+      "display_surface": "領地",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "領[りょう]地[ち]",
+      "furigana_segments": [
+        {
+          "text": "領",
+          "reading": "りょう",
+          "kanji": [
+            "領"
+          ],
+          "always_show_furigana": true,
+          "hide_from_lesson_order": null,
+          "hide_from_lesson": null
+        },
+        {
+          "text": "地",
+          "reading": "ち",
+          "kanji": [
+            "地"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 15,
+          "hide_from_lesson": "3-15"
+        }
+      ],
+      "reading": "りょうち",
+      "accepted_readings": [
+        "りょうち"
+      ],
+      "romaji": "ryouchi",
+      "polish": "terytorium, posiadłość ziemska",
+      "book": 2,
+      "chapter": 13,
+      "lesson": "2-13",
+      "lesson_order": 13,
+      "all_kanji": [
+        "領",
+        "地"
+      ],
+      "tracked_kanji": [
+        "地"
+      ],
+      "untracked_kanji": [
+        "領"
+      ],
+      "example_furigana": "その 王[おう]は 広[ひろ]い 領[りょう] 地[ち]を 持[も]っています。",
+      "example_plain": "その王は広い領地を持っています。",
+      "example_pl": "Ten król posiada rozległe terytorium.",
+      "verb_form_affirmative": "",
+      "verb_form_negative": "",
+      "notes": "Rzeczownik. Oznacza ziemię znajdującą się pod czyjąś władzą lub należącą do kogoś.",
+      "audio": "[sound:hypertts-e909c89facce95a166172f2d85124df670978ee6de57f1acfdd536cb.mp3]",
+      "example_audio": "[sound:hypertts-dfda3e5df93ee74e3a02b071e759b3e86a2e3c385a49f38b4407d8f7.mp3]",
+      "audio_dictionary": "[sound:領地_リョ＼ーチ_1_nhk-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px 2px 0 0px #FF6633;\"\">リョ</span><span style=\"\"box-shadow: inset 0px -2px 0 0px #FF6633;\"\">ーチ</span> <span class=\"\"pitch_number\"\">1</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-13",
+      "last_modified": 1794484554,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794484363226",
+      "source_note_id": "1794484363226",
+      "surface": "心理学",
+      "display_surface": "心理学",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "心[しん]理[り]学[がく]",
+      "furigana_segments": [
+        {
+          "text": "心",
+          "reading": "しん",
+          "kanji": [
+            "心"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 12,
+          "hide_from_lesson": "2-12"
+        },
+        {
+          "text": "理",
+          "reading": "り",
+          "kanji": [
+            "理"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 13,
+          "hide_from_lesson": "2-13"
+        },
+        {
+          "text": "学",
+          "reading": "がく",
+          "kanji": [
+            "学"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 6,
+          "hide_from_lesson": "1-6"
+        }
+      ],
+      "reading": "しんりがく",
+      "accepted_readings": [
+        "しんりがく"
+      ],
+      "romaji": "shinrigaku",
+      "polish": "psychologia",
+      "book": 2,
+      "chapter": 13,
+      "lesson": "2-13",
+      "lesson_order": 13,
+      "all_kanji": [
+        "心",
+        "理",
+        "学"
+      ],
+      "tracked_kanji": [
+        "心",
+        "理",
+        "学"
+      ],
+      "untracked_kanji": [],
+      "example_furigana": "大[だい] 学[がく]で 心[しん] 理[り] 学[がく]を 勉[べん] 強[きょう]しています。",
+      "example_plain": "大学で心理学を勉強しています。",
+      "example_pl": "Studiuję psychologię na uniwersytecie.",
+      "verb_form_affirmative": "",
+      "verb_form_negative": "",
+      "notes": "Rzeczownik. Nazwa dziedziny nauki.",
+      "audio": "[sound:hypertts-95460143bf2298ee2fbbfc8ef7fbbf7ead67bf621b9cc55bbc3f16c0.mp3]",
+      "example_audio": "[sound:hypertts-241e60bb305d4c4cfbc5685cf238cc9fb0814dd79574fc11efd323d3.mp3]",
+      "audio_dictionary": "[sound:心理学_シンリ＼カ゚ク_3_nhk-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">シ</span><span style=\"\"box-shadow: inset -2px 2px 0 0px #FF6633;\"\">ンリ</span><span style=\"\"box-shadow: inset 0px -2px 0 0px #FF6633;\"\">カ<span style=\"\"color: red;\"\">°</span>ク</span> <span class=\"\"pitch_number\"\">3</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-13",
+      "last_modified": 1794484616,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794484363227",
+      "source_note_id": "1794484363227",
+      "surface": "小鳥",
+      "display_surface": "小鳥",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "小[こ]鳥[とり]",
+      "furigana_segments": [
+        {
+          "text": "小",
+          "reading": "こ",
+          "kanji": [
+            "小"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 6,
+          "hide_from_lesson": "1-6"
+        },
+        {
+          "text": "鳥",
+          "reading": "とり",
+          "kanji": [
+            "鳥"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 13,
+          "hide_from_lesson": "2-13"
+        }
+      ],
+      "reading": "ことり",
+      "accepted_readings": [
+        "ことり"
+      ],
+      "romaji": "kotori",
+      "polish": "mały ptak, ptaszek",
+      "book": 2,
+      "chapter": 13,
+      "lesson": "2-13",
+      "lesson_order": 13,
+      "all_kanji": [
+        "小",
+        "鳥"
+      ],
+      "tracked_kanji": [
+        "小",
+        "鳥"
+      ],
+      "untracked_kanji": [],
+      "example_furigana": "庭[にわ]に 小[こ] 鳥[とり]がいます。",
+      "example_plain": "庭に小鳥がいます。",
+      "example_pl": "W ogrodzie jest mały ptak.",
+      "verb_form_affirmative": "",
+      "verb_form_negative": "",
+      "notes": "Rzeczownik. Odnosi się do niewielkiego ptaka.",
+      "audio": "[sound:hypertts-d15da3bb9c22e0f675f896e0d2959d9b975d93e50a9e7f8f059946fb.mp3]",
+      "example_audio": "[sound:hypertts-36daadb2641a8ecfc49fef4488fbcffbedb8f7a462f835ad3b6eecbb.mp3]",
+      "audio_dictionary": "[sound:小鳥_コトリ━_0_nhk-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">コ</span><span style=\"\"box-shadow: inset 0px 2px 0 0px #FF6633;\"\">トリ</span> <span class=\"\"pitch_number\"\">0</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-13",
+      "last_modified": 1794484557,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794484363228",
+      "source_note_id": "1794484363228",
+      "surface": "不死鳥",
+      "display_surface": "不死鳥",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "不[ふ]死[し]鳥[ちょう]",
+      "furigana_segments": [
+        {
+          "text": "不",
+          "reading": "ふ",
+          "kanji": [
+            "不"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 19,
+          "hide_from_lesson": "3-19"
+        },
+        {
+          "text": "死",
+          "reading": "し",
+          "kanji": [
+            "死"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 19,
+          "hide_from_lesson": "3-19"
+        },
+        {
+          "text": "鳥",
+          "reading": "ちょう",
+          "kanji": [
+            "鳥"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 13,
+          "hide_from_lesson": "2-13"
+        }
+      ],
+      "reading": "ふしちょう",
+      "accepted_readings": [
+        "ふしちょう"
+      ],
+      "romaji": "fushichou",
+      "polish": "feniks",
+      "book": 2,
+      "chapter": 13,
+      "lesson": "2-13",
+      "lesson_order": 13,
+      "all_kanji": [
+        "不",
+        "死",
+        "鳥"
+      ],
+      "tracked_kanji": [
+        "不",
+        "死",
+        "鳥"
+      ],
+      "untracked_kanji": [],
+      "example_furigana": "不[ふ] 死[し] 鳥[ちょう]は 伝[でん] 説[せつ]の 鳥[とり]です。",
+      "example_plain": "不死鳥は伝説の鳥です。",
+      "example_pl": "Feniks jest legendarnym ptakiem.",
+      "verb_form_affirmative": "",
+      "verb_form_negative": "",
+      "notes": "Rzeczownik. Dosłownie nieśmiertelny ptak. Odpowiednik feniksa.",
+      "audio": "[sound:hypertts-af48e00517e83cb6ef452a88f5d63d57825d2cfffe5564fffa202ae0.mp3]",
+      "example_audio": "[sound:hypertts-7313cf29b88010a2fea2704f6db7ad69d8a58bebc0a355ed1992617a.mp3]",
+      "audio_dictionary": "[sound:不死鳥_フシチョー━_0_nhk-2016.mp3]<br>[sound:不死鳥_フシ＼チョー_2_nhk-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\"><span style=\"\"color: royalblue;\"\">フ</span></span><span style=\"\"box-shadow: inset 0px 2px 0 0px #FF6633;\"\">シチョー</span> <span class=\"\"pitch_number\"\">0</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-13",
+      "last_modified": 1794484559,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794484363229",
+      "source_note_id": "1794484363229",
+      "surface": "空",
+      "display_surface": "空",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "空[そら]",
+      "furigana_segments": [
+        {
+          "text": "空",
+          "reading": "そら",
+          "kanji": [
+            "空"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 13,
+          "hide_from_lesson": "2-13"
+        }
+      ],
+      "reading": "そら",
+      "accepted_readings": [
+        "そら"
+      ],
+      "romaji": "sora",
+      "polish": "niebo",
+      "book": 2,
+      "chapter": 13,
+      "lesson": "2-13",
+      "lesson_order": 13,
+      "all_kanji": [
+        "空"
+      ],
+      "tracked_kanji": [
+        "空"
+      ],
+      "untracked_kanji": [],
+      "example_furigana": "空[そら]が 青[あお]いです。",
+      "example_plain": "空が青いです。",
+      "example_pl": "Niebo jest niebieskie.",
+      "verb_form_affirmative": "",
+      "verb_form_negative": "",
+      "notes": "Rzeczownik. Odczyt そら oznacza niebo.",
+      "audio": "[sound:hypertts-a720db117dab4ec6562f2fec5663cfd2cdd71edc2d566521ccef34fb.mp3]",
+      "example_audio": "[sound:hypertts-94c9b77cfc3ea10e59d2e8dfc815c0de930947dc585dfd04a51d6ae1.mp3]",
+      "audio_dictionary": "[sound:空_ソ＼ラ_1_NHK-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px 2px 0 0px #FF6633;\"\">ソ</span><span style=\"\"box-shadow: inset 0px -2px 0 0px #FF6633;\"\">ラ</span> <span class=\"\"pitch_number\"\">1</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-13",
+      "last_modified": 1794484561,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794484363230",
+      "source_note_id": "1794484363230",
+      "surface": "空",
+      "display_surface": "空",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "空[から]",
+      "furigana_segments": [
+        {
+          "text": "空",
+          "reading": "から",
+          "kanji": [
+            "空"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 13,
+          "hide_from_lesson": "2-13"
+        }
+      ],
+      "reading": "から",
+      "accepted_readings": [
+        "から"
+      ],
+      "romaji": "kara",
+      "polish": "pusty, bez zawartości",
+      "book": 2,
+      "chapter": 13,
+      "lesson": "2-13",
+      "lesson_order": 13,
+      "all_kanji": [
+        "空"
+      ],
+      "tracked_kanji": [
+        "空"
+      ],
+      "untracked_kanji": [],
+      "example_furigana": "この 箱[はこ]は 空[から]です。",
+      "example_plain": "この箱は空です。",
+      "example_pl": "To pudełko jest puste.",
+      "verb_form_affirmative": "",
+      "verb_form_negative": "",
+      "notes": "Rzeczownik i na-przymiotnik. Odczyt から opisuje pojemnik lub miejsce bez zawartości.",
+      "audio": "[sound:hypertts-f90d27e18c94fb0883b065dbb2f0efb36b480904d5a087f4985a969c.mp3]",
+      "example_audio": "[sound:hypertts-9ac9cd92d6c63338cd86985e2c86814a4d6d89a9b097bdf1e33b8e6f.mp3]",
+      "audio_dictionary": "[sound:空_カラ＼_2_NHK-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">カ</span><span style=\"\"box-shadow: inset -2px 2px 0 0px #FF6633;\"\">ラ</span> <span class=\"\"pitch_number\"\">2</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-13",
+      "last_modified": 1794484562,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794484363231",
+      "source_note_id": "1794484363231",
+      "surface": "空間",
+      "display_surface": "空間",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "空[くう]間[かん]",
+      "furigana_segments": [
+        {
+          "text": "空",
+          "reading": "くう",
+          "kanji": [
+            "空"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 13,
+          "hide_from_lesson": "2-13"
+        },
+        {
+          "text": "間",
+          "reading": "かん",
+          "kanji": [
+            "間"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 9,
+          "hide_from_lesson": "2-9"
+        }
+      ],
+      "reading": "くうかん",
+      "accepted_readings": [
+        "くうかん"
+      ],
+      "romaji": "kuukan",
+      "polish": "przestrzeń",
+      "book": 2,
+      "chapter": 13,
+      "lesson": "2-13",
+      "lesson_order": 13,
+      "all_kanji": [
+        "空",
+        "間"
+      ],
+      "tracked_kanji": [
+        "空",
+        "間"
+      ],
+      "untracked_kanji": [],
+      "example_furigana": "この 空[くう] 間[かん]は 静[しず]かです。",
+      "example_plain": "この空間は静かです。",
+      "example_pl": "Ta przestrzeń jest spokojna.",
+      "verb_form_affirmative": "",
+      "verb_form_negative": "",
+      "notes": "Rzeczownik. Może oznaczać przestrzeń fizyczną albo wydzielone miejsce.",
+      "audio": "[sound:hypertts-5e03d453e5f99f9641a099d9653622195c22f25df9b26168fd134053.mp3]",
+      "example_audio": "[sound:hypertts-5d64ae429655ff566f3c09d19deb4e23aac26205c93b719697cdf385.mp3]",
+      "audio_dictionary": "[sound:空間_クーカン━_0_nhk-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">ク</span><span style=\"\"box-shadow: inset 0px 2px 0 0px #FF6633;\"\">ーカン</span> <span class=\"\"pitch_number\"\">0</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-13",
+      "last_modified": 1794484564,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794484363232",
+      "source_note_id": "1794484363232",
+      "surface": "香港",
+      "display_surface": "香港",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "香港[ホンコン]",
+      "furigana_segments": [
+        {
+          "text": "香港",
+          "reading": "ホンコン",
+          "kanji": [
+            "香",
+            "港"
+          ],
+          "always_show_furigana": true,
+          "hide_from_lesson_order": null,
+          "hide_from_lesson": null
+        }
+      ],
+      "reading": "ホンコン",
+      "accepted_readings": [
+        "ほんこん"
+      ],
+      "romaji": "Honkon",
+      "polish": "Hongkong",
+      "book": 2,
+      "chapter": 13,
+      "lesson": "2-13",
+      "lesson_order": 13,
+      "all_kanji": [
+        "香",
+        "港"
+      ],
+      "tracked_kanji": [
+        "港"
+      ],
+      "untracked_kanji": [
+        "香"
+      ],
+      "example_furigana": "来[らい] 年[ねん]、 香港[ホンコン]へ 行[い]きます。",
+      "example_plain": "来年、香港へ行きます。",
+      "example_pl": "W przyszłym roku pojadę do Hongkongu.",
+      "verb_form_affirmative": "",
+      "verb_form_negative": "",
+      "notes": "Nazwa własna. Czytanie ホンコン nie rozkłada się regularnie na pojedyncze znaki.",
+      "audio": "[sound:hypertts-a4284103cb95b51ef7e90ad72b84c8589167fdb5684b5ada87a78ff2.mp3]",
+      "example_audio": "[sound:hypertts-a20d9df413742660e3c04f151e63bb3c8af60416c8a518676234cdc2.mp3]",
+      "audio_dictionary": "[sound:香港_ホ＼ンコン_1_nhk-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px 2px 0 0px #FF6633;\"\">ホ</span><span style=\"\"box-shadow: inset 0px -2px 0 0px #FF6633;\"\">ンコン</span> <span class=\"\"pitch_number\"\">1</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-13",
+      "last_modified": 1794484566,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794484363233",
+      "source_note_id": "1794484363233",
+      "surface": "着",
+      "display_surface": "着",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "着[ちゃく]",
+      "furigana_segments": [
+        {
+          "text": "着",
+          "reading": "ちゃく",
+          "kanji": [
+            "着"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 13,
+          "hide_from_lesson": "2-13"
+        }
+      ],
+      "reading": "ちゃく",
+      "accepted_readings": [
+        "ちゃく"
+      ],
+      "romaji": "chaku",
+      "polish": "licznik ubrań, przybycie",
+      "book": 2,
+      "chapter": 13,
+      "lesson": "2-13",
+      "lesson_order": 13,
+      "all_kanji": [
+        "着"
+      ],
+      "tracked_kanji": [
+        "着"
+      ],
+      "untracked_kanji": [],
+      "example_furigana": "シャツを 二[に] 着[ちゃく] 買[か]いました。",
+      "example_plain": "シャツを二着買いました。",
+      "example_pl": "Kupiłem dwie koszule.",
+      "verb_form_affirmative": "",
+      "verb_form_negative": "",
+      "notes": "Rzeczownik i sufiks. Jako licznik służy do liczenia ubrań. W złożeniach może oznaczać przybycie.",
+      "audio": "[sound:hypertts-ff0dfd3c5e5bbc1f577e25d341c6222f418d232c57483e9d66591a2e.mp3]",
+      "example_audio": "[sound:hypertts-722a3870fcfab928c559c1eedf95bcf8be3e44c226e6ed8b9d59f619.mp3]",
+      "audio_dictionary": "[sound:着_チャ＼ク_1_NHK-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px 2px 0 0px #FF6633;\"\">チャ</span><span style=\"\"box-shadow: inset 0px -2px 0 0px #FF6633;\"\">ク</span> <span class=\"\"pitch_number\"\">1</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-13",
+      "last_modified": 1794484568,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794484363234",
+      "source_note_id": "1794484363234",
+      "surface": "上着",
+      "display_surface": "上着",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "上[うわ]着[ぎ]",
+      "furigana_segments": [
+        {
+          "text": "上",
+          "reading": "うわ",
+          "kanji": [
+            "上"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 4,
+          "hide_from_lesson": "1-4"
+        },
+        {
+          "text": "着",
+          "reading": "ぎ",
+          "kanji": [
+            "着"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 13,
+          "hide_from_lesson": "2-13"
+        }
+      ],
+      "reading": "うわぎ",
+      "accepted_readings": [
+        "うわぎ"
+      ],
+      "romaji": "uwagi",
+      "polish": "kurtka, okrycie wierzchnie",
+      "book": 2,
+      "chapter": 13,
+      "lesson": "2-13",
+      "lesson_order": 13,
+      "all_kanji": [
+        "上",
+        "着"
+      ],
+      "tracked_kanji": [
+        "上",
+        "着"
+      ],
+      "untracked_kanji": [],
+      "example_furigana": "寒[さむ]いので、 上[うわ] 着[ぎ]を 着[き]ます。",
+      "example_plain": "寒いので、上着を着ます。",
+      "example_pl": "Ponieważ jest zimno, założę kurtkę.",
+      "verb_form_affirmative": "",
+      "verb_form_negative": "",
+      "notes": "Rzeczownik. Ogólne określenie ubrania zakładanego na wierzch.",
+      "audio": "[sound:hypertts-a49c9ca4e1858ac08860c3691afbd9d6c6a791c458ae8300d28a7007.mp3]",
+      "example_audio": "[sound:hypertts-4d55e474b509374e65951c55c74169b6203a2fb32fdd5a372a6fa5a6.mp3]",
+      "audio_dictionary": "[sound:上着_ウワキ゚━_0_nhk-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">ウ</span><span style=\"\"box-shadow: inset 0px 2px 0 0px #FF6633;\"\">ワキ<span style=\"\"color: red;\"\">°</span></span> <span class=\"\"pitch_number\"\">0</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-13",
+      "last_modified": 1794484653,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794484363235",
+      "source_note_id": "1794484363235",
+      "surface": "落ち着く",
+      "display_surface": "落ち着く",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "落[お]ち着[つ]く",
+      "furigana_segments": [
+        {
+          "text": "落",
+          "reading": "お",
+          "kanji": [
+            "落"
+          ],
+          "always_show_furigana": true,
+          "hide_from_lesson_order": null,
+          "hide_from_lesson": null
+        },
+        {
+          "text": "ち",
+          "reading": null,
+          "kanji": [],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": null,
+          "hide_from_lesson": null
+        },
+        {
+          "text": "着",
+          "reading": "つ",
+          "kanji": [
+            "着"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 13,
+          "hide_from_lesson": "2-13"
+        },
+        {
+          "text": "く",
+          "reading": null,
+          "kanji": [],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": null,
+          "hide_from_lesson": null
+        }
+      ],
+      "reading": "おちつく",
+      "accepted_readings": [
+        "おちつく"
+      ],
+      "romaji": "ochitsuku",
+      "polish": "uspokajać się, być spokojnym, zadomowić się",
+      "book": 2,
+      "chapter": 13,
+      "lesson": "2-13",
+      "lesson_order": 13,
+      "all_kanji": [
+        "落",
+        "着"
+      ],
+      "tracked_kanji": [
+        "着"
+      ],
+      "untracked_kanji": [
+        "落"
+      ],
+      "example_furigana": "静[しず]かな 音[おん] 楽[がく]を 聞[き]くと、 落[お]ち 着[つ]きます。",
+      "example_plain": "静かな音楽を聞くと、落ち着きます。",
+      "example_pl": "Kiedy słucham spokojnej muzyki, uspokajam się.",
+      "verb_form_affirmative": "落[お]ち 着[つ]きます",
+      "verb_form_negative": "落[お]ち 着[つ]きません",
+      "notes": "Czasownik gr. 1, nieprzechodni. Oznacza uspokoić się albo czuć się swobodnie i stabilnie.",
+      "audio": "[sound:hypertts-7a25490f4b2e342c92683b6e75b165e90efbe40d0ec6491e6175b79f.mp3]",
+      "example_audio": "[sound:hypertts-992a18a20e37b8ab5817447c6330b06ca60d230b66d55ee092e066d1.mp3]",
+      "audio_dictionary": "[sound:落ち着く_オチツク━_0_nhk-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">オ</span><span style=\"\"box-shadow: inset 0px 2px 0 0px #FF6633;\"\">チ<span style=\"\"color: royalblue;\"\">ツ</span>ク</span> <span class=\"\"pitch_number\"\">0</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-13",
+      "last_modified": 1794484571,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794484363236",
+      "source_note_id": "1794484363236",
+      "surface": "飲み物",
+      "display_surface": "飲み物",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "飲[の]み物[もの]",
+      "furigana_segments": [
+        {
+          "text": "飲",
+          "reading": "の",
+          "kanji": [
+            "飲"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 5,
+          "hide_from_lesson": "1-5"
+        },
+        {
+          "text": "み",
+          "reading": null,
+          "kanji": [],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": null,
+          "hide_from_lesson": null
+        },
+        {
+          "text": "物",
+          "reading": "もの",
+          "kanji": [
+            "物"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 13,
+          "hide_from_lesson": "2-13"
+        }
+      ],
+      "reading": "のみもの",
+      "accepted_readings": [
+        "のみもの"
+      ],
+      "romaji": "nomimono",
+      "polish": "napój",
+      "book": 2,
+      "chapter": 13,
+      "lesson": "2-13",
+      "lesson_order": 13,
+      "all_kanji": [
+        "飲",
+        "物"
+      ],
+      "tracked_kanji": [
+        "飲",
+        "物"
+      ],
+      "untracked_kanji": [],
+      "example_furigana": "冷[つめ]たい 飲[の]み 物[もの]をください。",
+      "example_plain": "冷たい飲み物をください。",
+      "example_pl": "Poproszę zimny napój.",
+      "verb_form_affirmative": "",
+      "verb_form_negative": "",
+      "notes": "Rzeczownik. Ogólne określenie czegoś do picia.",
+      "audio": "[sound:hypertts-56f170395b59977971995e558f3752d41abe811d3e0117dc3911d011.mp3]",
+      "example_audio": "[sound:hypertts-ec326c5f9e1e21a84935468520397e20a2d4e6de63a6dc01d03925ce.mp3]",
+      "audio_dictionary": "[sound:飲み物_ノミモ＼ノ_3_NHK-2016.mp3]<br>[sound:飲み物_ノミ＼モノ_2_NHK-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">ノ</span><span style=\"\"box-shadow: inset -2px 2px 0 0px #FF6633;\"\">ミ</span><span style=\"\"box-shadow: inset 0px -2px 0 0px #FF6633;\"\">モノ</span> <span class=\"\"pitch_number\"\">2</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-13",
+      "last_modified": 1794484573,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794484363237",
+      "source_note_id": "1794484363237",
+      "surface": "海上",
+      "display_surface": "海上",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "海[かい]上[じょう]",
+      "furigana_segments": [
+        {
+          "text": "海",
+          "reading": "かい",
+          "kanji": [
+            "海"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 13,
+          "hide_from_lesson": "2-13"
+        },
+        {
+          "text": "上",
+          "reading": "じょう",
+          "kanji": [
+            "上"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 4,
+          "hide_from_lesson": "1-4"
+        }
+      ],
+      "reading": "かいじょう",
+      "accepted_readings": [
+        "かいじょう"
+      ],
+      "romaji": "kaijou",
+      "polish": "na morzu, powierzchnia morza",
+      "book": 2,
+      "chapter": 13,
+      "lesson": "2-13",
+      "lesson_order": 13,
+      "all_kanji": [
+        "海",
+        "上"
+      ],
+      "tracked_kanji": [
+        "海",
+        "上"
+      ],
+      "untracked_kanji": [],
+      "example_furigana": "船[ふね]は 海[かい] 上[じょう]を 進[すす]んでいます。",
+      "example_plain": "船は海上を進んでいます。",
+      "example_pl": "Statek płynie po morzu.",
+      "verb_form_affirmative": "",
+      "verb_form_negative": "",
+      "notes": "Rzeczownik i określenie miejsca. Oznacza powierzchnię morza albo miejsce znajdujące się na morzu.",
+      "audio": "[sound:hypertts-2f4285e0ab7719f92b8d4c5299499bb79ebe12f5fdd58480843b291e.mp3]",
+      "example_audio": "[sound:hypertts-6028014d683f8f1378554a8cd26d98c2d524e902c34ec891b19621d1.mp3]",
+      "audio_dictionary": "[sound:海上_カイジョー━_0_nhk-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">カ</span><span style=\"\"box-shadow: inset 0px 2px 0 0px #FF6633;\"\">イジョー</span> <span class=\"\"pitch_number\"\">0</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-13",
+      "last_modified": 1794484574,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794484363238",
+      "source_note_id": "1794484363238",
+      "surface": "海洋",
+      "display_surface": "海洋",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "海[かい]洋[よう]",
+      "furigana_segments": [
+        {
+          "text": "海",
+          "reading": "かい",
+          "kanji": [
+            "海"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 13,
+          "hide_from_lesson": "2-13"
+        },
+        {
+          "text": "洋",
+          "reading": "よう",
+          "kanji": [
+            "洋"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 18,
+          "hide_from_lesson": "3-18"
+        }
+      ],
+      "reading": "かいよう",
+      "accepted_readings": [
+        "かいよう"
+      ],
+      "romaji": "kaiyou",
+      "polish": "ocean, morze w szerokim znaczeniu",
+      "book": 2,
+      "chapter": 13,
+      "lesson": "2-13",
+      "lesson_order": 13,
+      "all_kanji": [
+        "海",
+        "洋"
+      ],
+      "tracked_kanji": [
+        "海",
+        "洋"
+      ],
+      "untracked_kanji": [],
+      "example_furigana": "海[かい] 洋[よう]には 多[おお]くの 生[い]き 物[もの]がいます。",
+      "example_plain": "海洋には多くの生き物がいます。",
+      "example_pl": "W oceanie żyje wiele stworzeń.",
+      "verb_form_affirmative": "",
+      "verb_form_negative": "",
+      "notes": "Rzeczownik. Formalne i naukowe określenie rozległych obszarów morskich.",
+      "audio": "[sound:hypertts-8548cb91f9e0aaf6f445203650dc4da8415f3ca8224f3615a55efbf3.mp3]",
+      "example_audio": "[sound:hypertts-9bd41f07feb01953a8a4fd6b5018bec2e9bbd8ed2c3fa3451c421263.mp3]",
+      "audio_dictionary": "[sound:海洋_カイヨー━_0_nhk-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">カ</span><span style=\"\"box-shadow: inset 0px 2px 0 0px #FF6633;\"\">イヨー</span> <span class=\"\"pitch_number\"\">0</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-13",
+      "last_modified": 1794484576,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794484363239",
+      "source_note_id": "1794484363239",
+      "surface": "海水",
+      "display_surface": "海水",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "海[かい]水[すい]",
+      "furigana_segments": [
+        {
+          "text": "海",
+          "reading": "かい",
+          "kanji": [
+            "海"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 13,
+          "hide_from_lesson": "2-13"
+        },
+        {
+          "text": "水",
+          "reading": "すい",
+          "kanji": [
+            "水"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 4,
+          "hide_from_lesson": "1-4"
+        }
+      ],
+      "reading": "かいすい",
+      "accepted_readings": [
+        "かいすい"
+      ],
+      "romaji": "kaisui",
+      "polish": "woda morska",
+      "book": 2,
+      "chapter": 13,
+      "lesson": "2-13",
+      "lesson_order": 13,
+      "all_kanji": [
+        "海",
+        "水"
+      ],
+      "tracked_kanji": [
+        "海",
+        "水"
+      ],
+      "untracked_kanji": [],
+      "example_furigana": "海[かい] 水[すい]は 塩[しお] 辛[から]いです。",
+      "example_plain": "海水は塩辛いです。",
+      "example_pl": "Woda morska jest słona.",
+      "verb_form_affirmative": "",
+      "verb_form_negative": "",
+      "notes": "Rzeczownik. Woda znajdująca się w morzu.",
+      "audio": "[sound:hypertts-3bc9a44110e50f53364822f084039d025808a8c404ba349f55022e83.mp3]",
+      "example_audio": "[sound:hypertts-5e27ee29fc18055a14ebaf5f38ecb718880c579209f534bc11f30432.mp3]",
+      "audio_dictionary": "[sound:海水_カイスイ━_0_nhk-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">カ</span><span style=\"\"box-shadow: inset 0px 2px 0 0px #FF6633;\"\">イスイ</span> <span class=\"\"pitch_number\"\">0</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-13",
+      "last_modified": 1794484578,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794484363240",
+      "source_note_id": "1794484363240",
+      "surface": "海老",
+      "display_surface": "海老",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "海老[えび]",
+      "furigana_segments": [
+        {
+          "text": "海老",
+          "reading": "えび",
+          "kanji": [
+            "海",
+            "老"
+          ],
+          "always_show_furigana": true,
+          "hide_from_lesson_order": null,
+          "hide_from_lesson": null
+        }
+      ],
+      "reading": "えび",
+      "accepted_readings": [
+        "えび"
+      ],
+      "romaji": "ebi",
+      "polish": "krewetka",
+      "book": 2,
+      "chapter": 13,
+      "lesson": "2-13",
+      "lesson_order": 13,
+      "all_kanji": [
+        "海",
+        "老"
+      ],
+      "tracked_kanji": [
+        "海"
+      ],
+      "untracked_kanji": [
+        "老"
+      ],
+      "example_furigana": "海老[えび]の 天[てん]ぷらを 食[た]べました。",
+      "example_plain": "海老の天ぷらを食べました。",
+      "example_pl": "Zjadłem tempurę z krewetką.",
+      "verb_form_affirmative": "",
+      "verb_form_negative": "",
+      "notes": "Rzeczownik. Często zapisywane hiraganą えび albo katakaną エビ. Zapis kanji ma nieregularne czytanie.",
+      "audio": "[sound:hypertts-da42e3c634f43dd7ba4bd3b924a841e458be1b2b2bd833095f873374.mp3]",
+      "example_audio": "[sound:hypertts-ddcf26ce5c6f19a8a342fe8f2c86aa003c4dad268d79bd28f6a365d8.mp3]",
+      "audio_dictionary": "[sound:海老_エビ━_0_nhk-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">エ</span><span style=\"\"box-shadow: inset 0px 2px 0 0px #FF6633;\"\">ビ</span> <span class=\"\"pitch_number\"\">0</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-13",
+      "last_modified": 1794484580,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794484363241",
+      "source_note_id": "1794484363241",
+      "surface": "悪人",
+      "display_surface": "悪人",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "悪[あく]人[にん]",
+      "furigana_segments": [
+        {
+          "text": "悪",
+          "reading": "あく",
+          "kanji": [
+            "悪"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 13,
+          "hide_from_lesson": "2-13"
+        },
+        {
+          "text": "人",
+          "reading": "にん",
+          "kanji": [
+            "人"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 4,
+          "hide_from_lesson": "1-4"
+        }
+      ],
+      "reading": "あくにん",
+      "accepted_readings": [
+        "あくにん"
+      ],
+      "romaji": "akunin",
+      "polish": "zły człowiek, złoczyńca",
+      "book": 2,
+      "chapter": 13,
+      "lesson": "2-13",
+      "lesson_order": 13,
+      "all_kanji": [
+        "悪",
+        "人"
+      ],
+      "tracked_kanji": [
+        "悪",
+        "人"
+      ],
+      "untracked_kanji": [],
+      "example_furigana": "あの 人[ひと]は 悪[あく] 人[にん]ではありません。",
+      "example_plain": "あの人は悪人ではありません。",
+      "example_pl": "Tamta osoba nie jest złym człowiekiem.",
+      "verb_form_affirmative": "",
+      "verb_form_negative": "",
+      "notes": "Rzeczownik. Określa osobę złą lub dopuszczającą się niegodziwych czynów.",
+      "audio": "[sound:hypertts-b91a5c129190661ac9b4ae60adc9b3ec1173b50cf00688520bed4900.mp3]",
+      "example_audio": "[sound:hypertts-7f563d554fe7a21c417889499b78d915df1fe157f0b24aadce38d827.mp3]",
+      "audio_dictionary": "[sound:悪人_アクニン━_0_nhk-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">ア</span><span style=\"\"box-shadow: inset 0px 2px 0 0px #FF6633;\"\">クニン</span> <span class=\"\"pitch_number\"\">0</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-13",
+      "last_modified": 1794484581,
+      "needs_surface_review": false
+    },
+    {
+      "note_id": "1794652321932",
+      "source_note_id": "1794652321932",
+      "surface": "背中",
+      "display_surface": "背中",
+      "pattern_prefix": "",
+      "pattern_suffix": "",
+      "furigana_markup": "背[せ]中[なか]",
+      "furigana_segments": [
+        {
+          "text": "背",
+          "reading": "せ",
+          "kanji": [
+            "背"
+          ],
+          "always_show_furigana": true,
+          "hide_from_lesson_order": null,
+          "hide_from_lesson": null
+        },
+        {
+          "text": "中",
+          "reading": "なか",
+          "kanji": [
+            "中"
+          ],
+          "always_show_furigana": false,
+          "hide_from_lesson_order": 4,
+          "hide_from_lesson": "1-4"
+        }
+      ],
+      "reading": "せなか",
+      "accepted_readings": [
+        "せなか"
+      ],
+      "romaji": "senaka",
+      "polish": "plecy",
+      "book": 2,
+      "chapter": 12,
+      "lesson": "2-12",
+      "lesson_order": 12,
+      "all_kanji": [
+        "背",
+        "中"
+      ],
+      "tracked_kanji": [
+        "中"
+      ],
+      "untracked_kanji": [
+        "背"
+      ],
+      "example_furigana": "背[せ] 中[なか]が 痛[いた]いです。",
+      "example_plain": "背中が痛いです。",
+      "example_pl": "Bolą mnie plecy.",
+      "verb_form_affirmative": "",
+      "verb_form_negative": "",
+      "notes": "Rzeczownik. Oznacza tylną część tułowia.",
+      "audio": "[sound:hypertts-688439948a192ae41a5ad46f9c6bddda319c946688b735cce9ef42c8.mp3]",
+      "example_audio": "[sound:hypertts-28d9b454157103d7bc3578aad3bd88ce763abcfb0dd9413b7b81a8fc.mp3]",
+      "audio_dictionary": "[sound:背中_セナカ━_0_nhk-2016.mp3]",
+      "pitch_accent_html": "\"<span style=\"\"box-shadow: inset -2px -2px 0 0 #FF6633;\"\">セ</span><span style=\"\"box-shadow: inset 0px 2px 0 0px #FF6633;\"\">ナカ</span> <span class=\"\"pitch_number\"\">0</span>\"",
+      "source_note_type": "triple_cards_new",
+      "source_tags": "AICreated Doki Doki2-12",
+      "last_modified": 1794652380,
       "needs_surface_review": false
     }
   ],

@@ -4,15 +4,17 @@
     "name": "WSJJ Kanji.pro database",
     "source": "Anki exports in imports/",
     "kanji_count": 272,
-    "vocabulary_entries": 1776,
-    "source_vocabulary_notes": 1775,
-    "vocabulary_source_total": 3037,
-    "vocabulary_excluded_no_tracked_kanji": 1262,
+    "vocabulary_entries": 2059,
+    "source_vocabulary_notes": 2058,
+    "vocabulary_source_total": 3864,
+    "vocabulary_excluded_no_tracked_kanji": 1295,
+    "classifiers_assigned_to_kanji_lesson": 269,
+    "classifiers_excluded_unintroduced": 511,
     "slash_combined_notes_split": 1,
     "quiz_lessons": 18,
     "cleaned_vocabulary_records": 64,
-    "ambiguous_surface_multiple_readings": 15,
-    "source_max_modified": 1794739894,
+    "ambiguous_surface_multiple_readings": 23,
+    "source_max_modified": 1797674497,
     "rules": {
       "knownKanji_field": "ignored",
       "course_kanji_source": "imports/kanji.csv only",
@@ -24,6 +26,6 @@
     }
   },
   "validation_issue_count": 0,
-  "ambiguous_prompt_count": 15,
+  "ambiguous_prompt_count": 23,
   "runtime_file": "data/kanji_quiz_database.json"
 }

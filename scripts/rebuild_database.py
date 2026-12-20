@@ -52,6 +52,7 @@ VOCAB_NEW = IMPORTS / "vocabulary_new.csv"
 RUNTIME_JSON = DATA_DIR / "kanji_quiz_database.json"
 
 LESSON_RE = re.compile(r"\bDoki(\d+)-(\d+)\b")
+CLASSIFIER_FAMILY_RE = re.compile(r"(?:^|\s)Klasyfikator::Rodzina::([^\s]+)")
 CJK_RE = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
 HTML_RE = re.compile(r"<[^>]*>")
 BRACKET_RE = re.compile(r"\[[^\]]*\]")
@@ -91,6 +92,18 @@ def parse_lesson(tags: str | None):
     if not m:
         return None
     return int(m.group(1)), int(m.group(2))
+
+
+def classifier_lesson(tags: str | None, kanji_intro: dict[str, dict]):
+    """Use the family kanji's introduction, requiring all its kanji to be taught."""
+    match = CLASSIFIER_FAMILY_RE.search(tags or "")
+    if not match:
+        return None
+    chars = unique_kanji(match.group(1))
+    if not chars or any(ch not in kanji_intro for ch in chars):
+        return None
+    latest = max((kanji_intro[ch] for ch in chars), key=lambda k: k["lesson_order"])
+    return latest["book"], latest["chapter"]
 
 
 def clean_html(s: str | None) -> str:
@@ -439,12 +452,23 @@ def build():
     # 2) Vocabulary -> canonical, cleaned records
     vocab_base = []
     excluded_no_tracked = 0
+    excluded_unintroduced_classifiers = 0
+    assigned_classifiers = 0
     cleaned_records = 0
     source_total = len(old_rows) + len(new_rows)
 
     for source_type, rows in (("triple_cards", old_rows), ("triple_cards_new", new_rows)):
         for r in rows:
-            pair = parse_lesson(r.get("tags"))
+            tags = r.get("tags") or ""
+            is_classifier = "Klasyfikator::Rodzina::" in tags
+            if is_classifier:
+                pair = classifier_lesson(tags, kanji_intro)
+                if pair is None:
+                    excluded_unintroduced_classifiers += 1
+                    continue
+                assigned_classifiers += 1
+            else:
+                pair = parse_lesson(tags)
             if not pair:
                 issues.append({"type": "vocab_missing_lesson", "note_id": r.get("note_id", ""), "value": r.get("Kanji", ""), "details": r.get("tags", "")})
                 continue
@@ -601,6 +625,8 @@ def build():
         "source_vocabulary_notes": len(vocab_base),
         "vocabulary_source_total": source_total,
         "vocabulary_excluded_no_tracked_kanji": excluded_no_tracked,
+        "classifiers_assigned_to_kanji_lesson": assigned_classifiers,
+        "classifiers_excluded_unintroduced": excluded_unintroduced_classifiers,
         "slash_combined_notes_split": split_source_notes,
         "quiz_lessons": len(quiz_lessons),
         "cleaned_vocabulary_records": cleaned_records,
@@ -715,6 +741,8 @@ def main():
     print(f"Vocabulary: {len(runtime['vocabulary'])}")
     print(f"Quiz lessons: {len(runtime['quiz_lessons'])}")
     print(f"Excluded vocab without tracked kanji: {runtime['meta']['vocabulary_excluded_no_tracked_kanji']}")
+    print(f"Classifiers assigned: {runtime['meta']['classifiers_assigned_to_kanji_lesson']}")
+    print(f"Classifiers excluded without introduced family kanji: {runtime['meta']['classifiers_excluded_unintroduced']}")
     print(f"Ambiguous visible prompts: {len(ambiguous)}")
     print(f"Validation issues: {len(issues)}")
 

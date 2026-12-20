@@ -30,6 +30,9 @@ jobs:
         with:
           python-version: '3.13'
 
+      - name: Test classifier lesson assignment
+        run: python -m unittest discover -s tests -p 'test_*.py'
+
       - name: Rebuild database from Anki exports
         run: python scripts/rebuild_database.py
 

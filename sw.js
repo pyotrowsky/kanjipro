@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wsjj-kanji-pro-3.44-0';
+const CACHE_NAME = 'wsjj-kanji-pro-3.45-0';
 const BASE = new URL('./', self.location.href);
 const FRESH_PATHS = new Set([
   new URL('./data/kanji_quiz_database.json', BASE).pathname,
@@ -108,6 +108,11 @@ self.addEventListener('fetch', event => {
 
   if (url.origin !== self.location.origin) return;
 
+  // Update probes must reach the network and never fill the cache with timestamped URLs.
+  if (['update_check','refresh_check','preflight'].some(k=>url.searchParams.has(k))) {
+    event.respondWith(fetch(event.request,{cache:'no-store'}));
+    return;
+  }
   // Mutable app files and database: network first so new chapters/code appear
   // on the first launch after deployment; cached copies remain the offline fallback.
   if (FRESH_PATHS.has(url.pathname)) {
@@ -116,7 +121,7 @@ self.addEventListener('fetch', event => {
         .then(response => {
           if (response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+            caches.open(CACHE_NAME).then(cache => cache.put(url.origin+url.pathname, copy));
           }
           return response;
         })
@@ -131,7 +136,7 @@ self.addEventListener('fetch', event => {
       fetch(event.request)
         .then(response => {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+          caches.open(CACHE_NAME).then(cache => cache.put(url.origin+url.pathname, copy));
           return response;
         })
         .catch(() => cached(new URL('./index.html', BASE).href))
@@ -145,7 +150,7 @@ self.addEventListener('fetch', event => {
       const network = fetch(event.request).then(response => {
         if (response.ok) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+          caches.open(CACHE_NAME).then(cache => cache.put(url.origin+url.pathname, copy));
         }
         return response;
       }).catch(() => cachedResponse);

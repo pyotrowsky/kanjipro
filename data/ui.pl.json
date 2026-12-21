@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "WSJJ Kanji.pro",
-    "badge": "3.44",
+    "badge": "3.45",
     "description": "Ćwicz kanji i słówka. Śledź postępy we własnym tempie."
   },
   "common": {
@@ -208,6 +208,7 @@
     "firebase_sync_disconnected": "Nie zalogowano. Historia jest zapisana na tym urządzeniu.",
     "firebase_sync_connected": "Zalogowano. Łączę historię…",
     "firebase_sync_syncing": "Synchronizuję historię…",
+    "firebase_sync_pending": "Zmiany czekają na synchronizację",
     "firebase_sync_synced": "Historia jest aktualna",
     "firebase_sync_error": "Nie udało się zsynchronizować historii.",
     "firebase_sync_account_conflict": "To inne konto Google. Zaloguj się na poprzednie, żeby nie połączyć różnych historii.",

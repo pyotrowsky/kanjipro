@@ -1,4 +1,4 @@
-import {createFirebaseSync} from './firebase-sync.js';
+import {createFirebaseSync,openJournalStore} from './firebase-sync.js';
 import {romajiToHiragana,hira,esc} from './japanese-text.js';
 import {medianMs,kanaReadingUnits,rssFromTimes,quantile,smoothedAccuracy,sessionRssFasterCount} from './learning-math.js';
 import {rssProfileV2,slowPracticeBaseline,selectedSlowWords,rssTrendSvg,SLOW_PRACTICE_MIN_WORDS,SLOW_PRACTICE_MIN_SESSIONS,SLOW_PRACTICE_MIN_DAYS} from './rss-v2.js';
@@ -10,7 +10,7 @@ import {createQuizFocusController,bindQuizSessionStart} from './quiz-focus.js';
 import {createPrivateAudioLibrary} from './anki-audio.js';
 import {createAppUpdater} from './app-update.js';
 import {createQuizActionGuard} from './quiz-action-guard.js';
-const UI_RESPONSE = await fetch('./data/ui.pl.json?v=3.44', { cache: 'no-store' });
+const UI_RESPONSE = await fetch('./data/ui.pl.json?v=3.45', { cache: 'no-store' });
 if (!UI_RESPONSE.ok) throw new Error(`UI strings HTTP ${UI_RESPONSE.status}`);
 const UI = await UI_RESPONSE.json();
 function t(path, vars={}){let value=path.split('.').reduce((o,k)=>o?.[k],UI);if(typeof value!=='string')return path;return value.replace(/\{(\w+)\}/g,(_,k)=>vars[k]??'')}
@@ -138,7 +138,7 @@ function initExampleFuriganaSettings(){
 }
 initExampleFuriganaSettings();
 
-const DB = await fetch('./data/kanji_quiz_database.json?v=3.44', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(t('errors.database_load',{status:r.status})); return r.json(); });
+const DB = await fetch('./data/kanji_quiz_database.json?v=3.45', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(t('errors.database_load',{status:r.status})); return r.json(); });
 const $=s=>document.querySelector(s);const setup=$('#setup'),reviewBank=$('#reviewBank'),quiz=$('#quiz'),finished=$('#finished'),promptEl=$('#prompt'),promptHint=$('#promptHint'),typeEl=$('#quizType'),progressEl=$('#progress'),input=$('#answer'),submit=$('#submit'),feedback=$('#feedback'),answerNotice=$('#answerNotice'),correctEl=$('#correct'),wrongEl=$('#wrong'),leftEl=$('#left'),lessonGrid=$('#lessonGrid'),kanjiGroups=$('#kanjiGroups'),kanjiSelectionSummary=$('#kanjiSelectionSummary'),sessionPreview=$('#sessionPreview'),vocabLimit=$('#vocabLimit'),furiganaChapterControls=$('#furiganaChapterControls'),furiganaLessonSelect=$('#furiganaLessonSelect'),furiganaHelp=$('#furiganaHelp'),inputModeHelp=$('#inputModeHelp'),reviewCard=$('#reviewCard'),reviewCardCount=$('#reviewCardCount'),reviewBankCount=$('#reviewBankCount'),reviewBankList=$('#reviewBankList'),finishTitle=$('#finishTitle');
 const dictionary=$('#dictionary'),dictionaryBrowse=$('#dictionaryBrowse'),dictionaryDetail=$('#dictionaryDetail'),dictList=$('#dictList'),dictSearch=$('#dictSearch'),dictLessonFilter=$('#dictLessonFilter'),dictStatusFilter=$('#dictStatusFilter'),dictRssSort=$('#dictRssSort'),dictCount=$('#dictCount'),dictMore=$('#dictMore'),dictDetailContent=$('#dictDetailContent'),navPractice=$('#navPractice'),navDictionary=$('#navDictionary'),dictTabKanji=$('#dictTabKanji'),dictTabVocab=$('#dictTabVocab');
 const privateAudio=createPrivateAudioLibrary(DB.vocabulary,DB.kanji);
@@ -274,6 +274,20 @@ function openAppDb(){return new Promise(resolve=>{if(!('indexedDB'in window)){re
 function idbGetAll(store){return new Promise((resolve,reject)=>{if(!appDb){resolve([]);return}try{const tx=appDb.transaction(store,'readonly'),req=tx.objectStore(store).getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error)}catch(err){reject(err)}})}
 function idbPut(store,record){return new Promise((resolve,reject)=>{if(!appDb){resolve();return}try{const tx=appDb.transaction(store,'readwrite');tx.objectStore(store).put(record);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)}catch(err){reject(err)}})}
 function idbReplaceStore(store,records){return new Promise((resolve,reject)=>{if(!appDb){resolve();return}try{const tx=appDb.transaction(store,'readwrite'),os=tx.objectStore(store);os.clear();for(const record of records)os.put(record);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)}catch(err){reject(err)}})}
+function replaceProgress(learning,mistakes){
+  return new Promise((resolve,reject)=>{
+    const tx=appDb.transaction(['learning_stats','mistakes'],'readwrite');
+    tx.oncomplete=()=>resolve();
+    tx.onabort=()=>reject(tx.error||new Error('Nie zapisano historii.'));
+    try{
+      for(const [name,rows] of [['learning_stats',learningRowsFromObject(learning)],['mistakes',mistakeRowsFromObject(mistakes)]]){
+        const store=tx.objectStore(name);
+        store.clear();
+        for(const row of rows)store.put(row)
+      }
+    }catch(error){tx.abort();reject(error)}
+  })
+}
 function queueStorageWrite(task){storageWriteQueue=storageWriteQueue.then(task).catch(err=>console.warn('Persistent storage write failed:',err));return storageWriteQueue}
 async function initializePersistentState(){
   const legacyLearning=localObject(LEARNING_STATS_KEY),legacyMistakes=localObject(MISTAKE_BANK_KEY);
@@ -281,10 +295,18 @@ async function initializePersistentState(){
   if(!appDb){const {learning}=canonicalizeVocabularyLearning(legacyLearning,DB.vocabulary);try{localStorage.setItem(LEARNING_STATS_KEY,JSON.stringify(learning))}catch{}return{learning,mistakes:legacyMistakes}};
   try{
     const [learningRows,mistakeRows]=await Promise.all([idbGetAll('learning_stats'),idbGetAll('mistakes')]);
-    const combined={...legacyLearning,...objectFromRows(learningRows)};
+    const combined=objectFromRows(learningRows);
+    for(const [id,local] of Object.entries(legacyLearning)){
+      const stored=combined[id];
+      if(!stored||Number(local?.reviews)>Number(stored.reviews)||
+        (local?.reviews===stored.reviews&&Number(local?.last_seen_at)>Number(stored.last_seen_at)))combined[id]=local
+    }
     const {learning}=canonicalizeVocabularyLearning(combined,DB.vocabulary);
     const mistakes={...legacyMistakes,...mistakeObjectFromRows(mistakeRows)};
-    await Promise.all([idbReplaceStore('learning_stats',learningRowsFromObject(learning)),idbReplaceStore('mistakes',mistakeRowsFromObject(mistakes)),idbPut('meta',{key:'schema',version:APP_DB_VERSION,migrated_at:Date.now()})]);
+    try{
+      await replaceProgress(learning,mistakes);
+      await idbPut('meta',{key:'schema',version:APP_DB_VERSION,migrated_at:Date.now()})
+    }catch(error){console.warn('Cannot persist merged history:',error)}
     try{localStorage.setItem(LEARNING_STATS_KEY,JSON.stringify(learning));localStorage.setItem(MISTAKE_BANK_KEY,JSON.stringify(mistakes))}catch{}
     return{learning,mistakes}
   }catch(err){console.warn('IndexedDB initialization failed:',err);return{learning:canonicalizeVocabularyLearning(legacyLearning,DB.vocabulary).learning,mistakes:legacyMistakes}}
@@ -977,7 +999,7 @@ function reviewQuestions(){return resolvedMistakeEntries().map(x=>({...x.questio
 function learningReviewTotal(){return Object.values(learningStats).reduce((sum,s)=>sum+Math.max(0,Number(s?.reviews)||0),0)}
 function renderDataBackupSummary(){const el=$('#dataBackupSummary');if(!el)return;el.textContent=t('settings.data_summary',{items:Object.keys(learningStats).length,reviews:learningReviewTotal(),mistakes:mistakeBank.size})}
 function setDataBackupStatus(key){const el=$('#dataBackupStatus');if(!el)return;if(!key){el.classList.add('hidden');el.textContent='';return}el.textContent=t(key);el.classList.remove('hidden')}
-function backupPayload(){return{format:'wsjj-kanji-pro-backup',schema_version:1,app_version:'3.44',exported_at:new Date().toISOString(),data:{learning_stats:learningStats,mistake_bank:Object.fromEntries(mistakeBank),settings:{theme:savedAppTheme(),font:savedFontProfile(),answer_mode:savedAnswerMode(),stroke_animation_mode:savedStrokeAnimationMode(),example_furigana_visible:exampleFuriganaVisible,show_vocab_timer:savedVocabTimerVisible(),auto_audio_after_answer:savedAutoAudio(),session_prefs:loadSessionPrefs()}}}}
+function backupPayload(){return{format:'wsjj-kanji-pro-backup',schema_version:1,app_version:'3.45',exported_at:new Date().toISOString(),data:{learning_stats:learningStats,mistake_bank:Object.fromEntries(mistakeBank),settings:{theme:savedAppTheme(),font:savedFontProfile(),answer_mode:savedAnswerMode(),stroke_animation_mode:savedStrokeAnimationMode(),example_furigana_visible:exampleFuriganaVisible,show_vocab_timer:savedVocabTimerVisible(),auto_audio_after_answer:savedAutoAudio(),session_prefs:loadSessionPrefs()}}}}
 function exportLearningData(){const json=JSON.stringify(backupPayload(),null,2),blob=new Blob([json],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a'),date=new Date().toISOString().slice(0,10);a.href=url;a.download=`wsjj-kanji-pro-backup-${date}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setDataBackupStatus('settings.export_done')}
 async function importLearningData(file){
   if(!file)return;if(file.size>10*1024*1024){setDataBackupStatus('settings.import_invalid');return}
@@ -1184,35 +1206,52 @@ function renderVocabTimingSummary(){
   $('#vocabMedianRss').textContent=formatTiming(medianMs(rssScores));
   $('#vocabFastCount').textContent=baseline.ready&&eligibleCount?fast+'/'+eligibleCount:'—'
 }
-function back(){clearVocabTimer();if(sessionKind==='review')showReviewBank();else if(sessionKind==='dictionary')returnToDictionaryPracticeSource();else showSetupScreen()}
+function back(){clearVocabTimer();if(firebaseSync?.isConnected())void firebaseSync.sync();if(sessionKind==='review')showReviewBank();else if(sessionKind==='dictionary')returnToDictionaryPracticeSource();else showSetupScreen()}
 // Firebase is the sole optional cloud synchronization provider.
 let firebaseSync=null;
+let journalStore;
+try{journalStore=await openJournalStore(appDb)}
+catch(err){
+  console.warn('Cannot open journal store',err);
+  journalStore={read(){throw new Error('Nie można otworzyć kolejki synchronizacji. Otwórz ponownie aplikację.')}}
+}
 function initFirebaseSync(){
   const status=$('#firebaseSyncStatus'),connect=$('#firebaseSyncConnect'),
     syncNow=$('#firebaseSyncNow'),disconnect=$('#firebaseSyncDisconnect');
   const display=(code,detail='')=>{
     if(status)status.textContent=t('settings.firebase_sync_'+code)+(detail?' · '+detail:'');
     if(connect)connect.disabled=code==='unconfigured'||code==='initializing'||code==='syncing';
-    if(syncNow)syncNow.disabled=code!=='connected'&&code!=='synced'&&code!=='error';
+    if(syncNow)syncNow.disabled=!['connected','synced','pending','error'].includes(code)||!firebaseSync?.isConnected();
     if(disconnect)disconnect.disabled=code==='unconfigured'||code==='initializing'||code==='disconnected';
   };
   firebaseSync=createFirebaseSync({
+    store:journalStore,
     snapshot:()=>({learning:learningStats,mistakes:Object.fromEntries(mistakeBank)}),
-    applySnapshot:async merged=>{
-      // Prevent overwriting a live quiz's local changes during a background sync.
-      if(!quiz.classList.contains('hidden'))return;
+    applySnapshot:async (merged,isCurrent)=>{
       await storageWriteQueue;
-      learningStats=canonicalizeVocabularyLearning(merged.learning,DB.vocabulary).learning;mistakeBank=new Map(Object.entries(merged.mistakes));
-      try{
-        localStorage.setItem(LEARNING_STATS_KEY,JSON.stringify(learningStats));
-        localStorage.setItem(MISTAKE_BANK_KEY,JSON.stringify(Object.fromEntries(mistakeBank)))
-      }catch(err){console.warn('Firebase local storage issue:',err)}
-      if(appDb){
-        await Promise.all([
-          idbReplaceStore('learning_stats',learningRowsFromObject(learningStats)),
-          idbReplaceStore('mistakes',mistakeRowsFromObject(Object.fromEntries(mistakeBank)))
-        ])
+      if(!quiz.classList.contains('hidden')||!isCurrent())return false;
+      const next=canonicalizeVocabularyLearning(merged.learning,DB.vocabulary).learning;
+      // Refuse to roll back results even after a crash between a local answer
+      // and the journal transaction, or when an older client lost an event.
+      for(const [id,local] of Object.entries(learningStats)){
+        if(['reviews','correct','wrong'].some(key=>(next[id]?.[key]||0)<(local[key]||0))){
+          throw new Error('Historia lokalna zawiera dodatkowe wyniki. Zachowano je. Wyeksportuj kopię historii.')
+        }
       }
+      if(appDb){
+        await replaceProgress(next,merged.mistakes);
+        if(!quiz.classList.contains('hidden')||!isCurrent())return false
+      }
+      try{
+        localStorage.setItem(LEARNING_STATS_KEY,JSON.stringify(next));
+        localStorage.setItem(MISTAKE_BANK_KEY,JSON.stringify(merged.mistakes))
+      }catch(err){
+        if(!appDb)throw err;
+        console.warn('Firebase local storage issue:',err)
+      }
+      learningStats=next;
+      mistakeBank=new Map(Object.entries(merged.mistakes));
+      return true
     },
     afterApply:()=>{refreshReviewUI();updatePreview();renderDictionary();renderDataBackupSummary();renderRssProgress();if(!$('#history')?.classList.contains('hidden'))renderHistoryScreen()},
     onStatus:display
@@ -1225,7 +1264,7 @@ function initFirebaseSync(){
   });
   window.addEventListener('online',()=>{
     if(!firebaseSync.isInitialized())void firebaseSync.init();
-    else if(quiz.classList.contains('hidden'))firebaseSync.syncOnReturn()
+    else if(quiz.classList.contains('hidden')&&firebaseSync.isConnected())void firebaseSync.sync()
   });
   void firebaseSync.init()
 }
@@ -1237,6 +1276,7 @@ createAppUpdater({version:UI.app.badge,notice:$('#appUpdateBanner'),noticeLabel:
     // Drain pending IndexedDB writes before the old document is torn down.
     // Never clear or replace learning data as part of an application update.
     await storageWriteQueue;
+    await firebaseSync?.flush();
   }
 });
 renderLessonGrid();renderKanjiGroups(false);restoreSessionControls();populateFuriganaLessons();refreshReviewUI();updatePreview();document.querySelectorAll('.mode input').forEach(x=>x.addEventListener('change',()=>{saveSessionPrefs();updatePreview()}));document.querySelectorAll('input[name="sessionFocus"]').forEach(x=>x.addEventListener('change',()=>{saveSessionPrefs();updatePreview()}));document.querySelectorAll('input[name="vocabLimitMode"]').forEach(x=>x.addEventListener('change',()=>{vocabLimit.disabled=document.querySelector('input[name="vocabLimitMode"]:checked').value!=='limit';saveSessionPrefs();updatePreview()}));document.querySelectorAll('input[name="furiganaMode"]').forEach(x=>x.addEventListener('change',syncFuriganaControls));furiganaLessonSelect.addEventListener('change',()=>{furiganaChapterManual=true;updatePreview()});vocabLimit.addEventListener('input',()=>{saveSessionPrefs();updatePreview()});document.querySelectorAll('input[name="inputMode"]').forEach(x=>x.addEventListener('change',syncInputMode));let answerComposing=false;
@@ -1281,11 +1321,13 @@ if ('serviceWorker' in navigator) {
   // A newly activated Service Worker must NEVER force a second navigation.
   // On iOS this can interrupt module loading or pending IndexedDB writes.
   // The explicit update button controls the next reload after integrity checks.
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=3.44', { updateViaCache: 'none' }).then(reg => reg.update()).catch(err => {
+  const registerWorker=()=>{
+    navigator.serviceWorker.register('./sw.js?v=3.45', { updateViaCache: 'none' }).then(reg => reg.update()).catch(err => {
       console.warn('Service worker registration failed:', err);
     });
-  });
+  };
+  if(document.readyState==='complete')registerWorker();
+  else window.addEventListener('load',registerWorker,{once:true});
 }
 
 const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;

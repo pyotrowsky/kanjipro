@@ -9,11 +9,6 @@ const JOURNAL_KEY_PREFIX='wsjj-kanji-pro:firebase-journal:v1:';
 const OWNER_KEY='wsjj-kanji-pro:firebase-owner:v1';
 const DEVICE_KEY='wsjj-kanji-pro:firebase-device:v1';
 const SHARD_LIMIT=85000;
-const JOURNAL_STORAGE_LIMIT=4*1024*1024;
-
-function parseLocal(key){
-  try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}
-}
 function clone(value){return JSON.parse(JSON.stringify(value))}
 function deviceId(){
   let value=localStorage.getItem(DEVICE_KEY);
@@ -71,12 +66,12 @@ function packEvents(events){
 export function buildFirebaseDocs(journal){
   if(!validJournal(journal))throw new Error('Niepoprawny format historii Firebase.');
   const common={format:JOURNAL_FORMAT,version:1,device_id:journal.device_id};
-  const seeds=packSeed(journal.seed).map((seed,index)=>({
+  const seeds=journal.checkpoint?[]:packSeed(journal.seed).map((seed,index)=>({
     id:'seed-'+journal.device_id+'-'+index,
     data:{...common,seed,events:[]}
   }));
   const sessions=packEvents(journal.events).map(chunk=>({
-    id:'session-'+journal.device_id+'-'+chunk.session.replace(/[^a-zA-Z0-9_-]/g,'_')+'-'+chunk.index,
+    id:'session-'+journal.device_id+'-'+chunk.session.replace(/[^a-zA-Z0-9_-]/g,'_')+'-'+chunk.index+(journal.batch?'-'+journal.batch:''),
     data:{...common,seed:{learning:{},mistakes:{}},events:chunk.events}
   }));
   for(const item of [...seeds,...sessions]){
@@ -88,64 +83,158 @@ export function mergeFirebaseSnapshots(docs){
   return mergeDeviceJournals(docs.filter(d=>validJournal(d)))
 }
 
-export function createFirebaseSync({snapshot,applySnapshot,afterApply,onStatus}){
+// IndexedDB stores only the unconfirmed batch. A revision check prevents an
+// older tab from replacing a newer queue. Legacy v1 JSON remains readable.
+export async function openJournalStore(db){
+  const key='firebase-outbox-v1';
+  const unavailable='Nie można odczytać kolejki synchronizacji. Otwórz ponownie aplikację.';
+  const stored=db?await new Promise((resolve,reject)=>{
+    const req=db.transaction('meta').objectStore('meta').get(key);
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error)
+  }):null;
+  let revision=stored?.revision||0;
+  let previous;
+  return {
+    owner:stored?.uid,
+    read(uid){
+      if(stored){
+        if(stored.uid!==uid)throw new Error(unavailable);
+        return stored.value
+      }
+      previous=localStorage.getItem(JOURNAL_KEY_PREFIX+uid);
+      if(previous===null)return null;
+      const parsed=JSON.parse(previous);
+      if(!validJournal(parsed))throw new Error(unavailable);
+      return parsed
+    },
+    async write(uid,value){
+      const name=JOURNAL_KEY_PREFIX+uid;
+      const conflict='Historia zmieniła się w innej karcie. Zapisz kopię i otwórz ponownie aplikację.';
+      if(!db){
+        if(localStorage.getItem(name)!==previous)throw new Error(conflict);
+        const raw=JSON.stringify(value);
+        localStorage.setItem(name,raw);previous=raw;return
+      }
+      await new Promise((resolve,reject)=>{
+        const tx=db.transaction('meta','readwrite'),store=tx.objectStore('meta');
+        const req=store.get(key);
+        req.onsuccess=()=>{
+          if((req.result?.revision||0)!==revision){reject(new Error(conflict));tx.abort();return}
+          store.put({key,uid,revision:revision+1,value})
+        };
+        tx.oncomplete=()=>{revision++;resolve()};
+        tx.onabort=()=>reject(tx.error||new Error(unavailable))
+      });
+      // Replace the legacy copy only after the IndexedDB commit succeeds.
+      if(previous!=null&&previous===localStorage.getItem(name)){
+        localStorage.setItem(name,'{"storage":"indexedDB"}');previous=null
+      }else if(!stored&&previous===null&&localStorage.getItem(name)===null){
+        localStorage.setItem(name,'{"storage":"indexedDB"}')
+      }
+    }
+  }
+}
+
+export function createFirebaseSync({snapshot,applySnapshot,afterApply,onStatus,store,loadSdk}){
   let auth=null,db=null,sdk=null,user=null,running=null,enabled=false,lastSync=0;
-  let journal=null,ownerUid=localStorage.getItem(OWNER_KEY)||'';
-  let initialized=false;
+  let journal=null,ownerUid=store.owner||localStorage.getItem(OWNER_KEY)||'';
+  let requested=false,initialized=false,revision=0,writes=Promise.resolve(),writeError=null;
   const status=(state,detail='')=>onStatus?.(state,detail);
-  function saveJournal(){
-    if(!journal)return;
-    const raw=JSON.stringify(journal);
-    if(new Blob([raw]).size>JOURNAL_STORAGE_LIMIT)throw new Error('Dziennik jest pełny (4 MB). Zrób kopię zapasową historii i zgłoś problem.');
-    localStorage.setItem(JOURNAL_KEY_PREFIX+ownerUid,raw)
+  function persist(){
+    const value=clone(journal);
+    writes=writes.then(async()=>{
+      try{await store.write(ownerUid,value);writeError=null}
+      catch(err){writeError=err;status('error','Nie zapisano kolejki. Nie zamykaj aplikacji. '+err.message)}
+    });
+    return writes
+  }
+  async function flush(){
+    await writes;
+    if(writeError)await persist();
+    if(writeError)throw writeError
   }
   function ensureJournal(uid){
-    if(ownerUid&&ownerUid!==uid)throw new Error('Na tym urządzeniu jest historia przypisana do innego konta Google. Zaloguj się na poprzednie konto, aby uniknąć wymieszania danych.');
-    if(!ownerUid){ownerUid=uid;localStorage.setItem(OWNER_KEY,ownerUid)}
+    if(ownerUid&&ownerUid!==uid)throw new Error('Zaloguj się na poprzednie konto Google.');
     if(journal)return journal;
-    const old=parseLocal(JOURNAL_KEY_PREFIX+ownerUid);
-    journal=validJournal(old)?old:{format:JOURNAL_FORMAT,version:1,device_id:deviceId(),seed:clone(snapshot()),events:[],uploaded:{}};
-    if(!isPlain(journal.uploaded))journal.uploaded={};
-    saveJournal();return journal
+    const old=store.read(uid);
+    if(old&&!validJournal(old))throw new Error('Nieprawidłowy dziennik. Zapisz kopię historii.');
+    if(ownerUid&&!old)throw new Error('Brakuje lokalnego dziennika. Zapisz kopię historii przed ponownym połączeniem.');
+    const initial=old||{format:JOURNAL_FORMAT,version:1,device_id:deviceId(),seed:clone(snapshot()),events:[]};
+    if(!ownerUid){localStorage.setItem(OWNER_KEY,uid);ownerUid=uid}
+    journal=initial;
+    if(!old||old.uploaded)persist();
+    return journal
   }
   function appendAnswer(payload){
-    if(!ownerUid)return; // Before first account link, existing local learning stats will become the seed.
-    const j=ensureJournal(ownerUid);
-    const e={...clone(payload),id:j.device_id+':'+(typeof crypto?.randomUUID==='function'?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))};
-    j.events.push(e);
-    try{saveJournal()}catch(err){j.events.pop();status('error',String(err.message||err));throw err}
+    if(!ownerUid)return;
+    let j;
+    try{j=ensureJournal(ownerUid)}catch(err){status('error',err.message);throw err}
+    const id=j.device_id+':'+(crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));
+    j.events.push({...clone(payload),id});
+    revision++;
+    status('pending',String(j.events.length));
+    // Keep failed writes in memory for retry. Never pop an unsaved answer.
+    persist()
   }
-  async function sync(){
-    if(!user||!db||!sdk){status('disconnected');return false}
-    if(ownerUid&&ownerUid!==user.uid){status('account_conflict');return false}
-    if(running)return running;
+  async function runSync(uid){
+    status('syncing');
+    try{
+      if(navigator.onLine===false)throw new Error('Brak internetu. Ponowię po połączeniu.');
+      const j=ensureJournal(uid);
+      await flush();
+      const start=revision,ref=sdk.firestore.collection(db,'users',uid,'journals');
+      const fragments=buildFirebaseDocs(j);
+      const checkAccount=()=>{
+        if(auth.currentUser?.uid!==uid||user?.uid!==uid)throw new Error('Zmiana konta w czasie synchronizacji.')
+      };
+      for(const fragment of fragments){
+        checkAccount();
+        const fingerprint=fragment.id.startsWith('seed-')?'seed-v1':
+          String(fragment.data.events.length)+':'+String(fragment.data.events.at(-1)?.id||'');
+        if(j.uploaded?.[fragment.id]===fingerprint)continue;
+        await sdk.firestore.setDoc(sdk.firestore.doc(ref,fragment.id),fragment.data)
+      }
+      const remote=await sdk.firestore.getDocsFromServer(ref);
+      checkAccount();
+      if(start!==revision){status('pending');return false}
+      const docs=new Map(remote.docs.map(x=>[x.id,x.data()]).filter(([,data])=>validJournal(data)));
+      // Upload success alone is insufficient. Verify seed shards and event IDs
+      // against the server before retiring this batch. Never delete remote data.
+      if((j.checkpoint&&!docs.has(j.checkpoint))||fragments.some(f=>!docs.has(f.id)))
+        throw new Error('Serwer nie potwierdził całej historii. Ponów synchronizację.');
+      const confirmed=new Set([...docs.values()].flatMap(d=>d.events.map(e=>e.id)));
+      if(j.events.some(e=>!confirmed.has(e.id)))throw new Error('Nie potwierdzono wszystkich odpowiedzi.');
+      const merged=mergeFirebaseSnapshots([...docs.values()]);
+      const applied=await applySnapshot(merged,()=>start===revision&&auth.currentUser?.uid===uid);
+      if(applied===false||start!==revision){status('pending');return false}
+      checkAccount();
+      if(fragments.length){
+        // A fresh suffix protects an already uploaded partial session if the
+        // next batch includes additional answers from that same session.
+        journal={format:JOURNAL_FORMAT,version:1,device_id:j.device_id,
+          seed:{learning:{},mistakes:{}},events:[],checkpoint:fragments.at(-1).id,
+          batch:crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2)};
+        await persist();await flush()
+      }
+      if(start!==revision){status('pending');return false}
+      checkAccount();afterApply?.();
+      lastSync=Date.now();status('synced',new Date().toLocaleString('pl-PL'));return true
+    }catch(err){status('error',String(err?.message||err));return false}
+  }
+  function sync(){
+    if(!user||!db||!sdk){status('disconnected');return Promise.resolve(false)}
+    if(ownerUid&&ownerUid!==user.uid){status('account_conflict');return Promise.resolve(false)}
+    if(running){requested=true;return running}
     const uid=user.uid;
     running=(async()=>{
-      status('syncing');
-      try{
-        if(navigator.onLine===false)throw new Error('Brak internetu. Wyniki pozostają zapisane lokalnie.');
-        const j=ensureJournal(uid),ref=sdk.firestore.collection(db,'users',uid,'journals');
-        for(const fragment of buildFirebaseDocs(j)){
-          if(auth.currentUser?.uid!==uid)throw new Error('Zmiana konta w czasie synchronizacji.');
-          const fingerprint=fragment.id.startsWith('seed-')?'seed-v1':
-            String(fragment.data.events.length)+':'+String(fragment.data.events.at(-1)?.id||'');
-          if(j.uploaded[fragment.id]===fingerprint)continue;
-          await sdk.firestore.setDoc(sdk.firestore.doc(ref,fragment.id),fragment.data);
-          j.uploaded[fragment.id]=fingerprint;saveJournal()
-        }
-        const remote=await sdk.firestore.getDocsFromServer(ref);
-        if(auth.currentUser?.uid!==uid)throw new Error('Zmiana konta w czasie synchronizacji.');
-        // Local pieces are included even if the remote index is eventually behind.
-        const localFragments=buildFirebaseDocs(j).map(x=>x.data);
-        const remoteFragments=remote.docs.map(x=>x.data());
-        const merged=mergeFirebaseSnapshots([...remoteFragments,...localFragments]);
-        await applySnapshot(merged);
-        afterApply?.();
-        lastSync=Date.now();status('synced',new Date().toLocaleString('pl-PL'));
-        return true
-      }catch(err){console.warn('Firebase sync:',err);status('error',String(err?.message||err));return false}
-      finally{running=null}
-    })();
+      let result;
+      do{
+        requested=false;
+        result=await runSync(uid)
+      }while(requested&&user?.uid===uid&&!result&&navigator.onLine!==false);
+      return result
+    })().finally(()=>{running=null});
     return running
   }
   function connect(){
@@ -179,7 +268,7 @@ export function createFirebaseSync({snapshot,applySnapshot,afterApply,onStatus})
       const valid=['apiKey','authDomain','projectId','appId'].every(k=>typeof cfg[k]==='string'&&cfg[k].trim());
       if(!valid){status('unconfigured');return}
       const base='https://www.gstatic.com/firebasejs/'+FIREBASE_SDK_VERSION+'/';
-      const [appApi,authApi,firestoreApi]=await Promise.all([
+      const [appApi,authApi,firestoreApi]=loadSdk?await loadSdk():await Promise.all([
         import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')
       ]);
       sdk={auth:authApi,firestore:firestoreApi};
@@ -192,9 +281,9 @@ export function createFirebaseSync({snapshot,applySnapshot,afterApply,onStatus})
     }catch(err){console.warn('Firebase initialization:',err);status('error',String(err?.message||err))}
   }
   function syncOnReturn(){
-    if(user&&enabled&&Date.now()-lastSync>30000)void sync()
+    if(user&&enabled&&(journal?.events.length||Date.now()-lastSync>30000))void sync()
   }
-  return {init,connect,disconnect,sync,syncOnReturn,appendAnswer,
+  return {init,flush,connect,disconnect,sync,syncOnReturn,appendAnswer,
     isConfigured:()=>enabled,isConnected:()=>Boolean(user&&enabled&&ownerUid===user.uid),
     hasJournal:()=>Boolean(ownerUid),isInitialized:()=>initialized}
 }

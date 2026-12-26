@@ -390,3 +390,30 @@ button:disabled{cursor:default;opacity:.6}
 .dictionary-rss-extra{color:var(--muted);line-height:1.55}
 .dictionary-rss-extra p{margin:8px 0}
 @media(max-width:380px){.dictionary-progress-grid{gap:8px}.dictionary-progress-metric>strong{font-size:22px}}
+
+/* Optional vocabulary from outside the textbooks */
+#includeExtraVocab {
+  appearance:none;
+  -webkit-appearance:none;
+  flex:0 0 40px;
+  width:40px;
+  height:24px;
+  margin:0;
+  border:1px solid var(--muted);
+  border-radius:20px;
+  background:var(--muted);
+  cursor:pointer;
+}
+#includeExtraVocab::before {
+  content:"";
+  display:block;
+  width:18px;
+  height:18px;
+  margin:2px;
+  border-radius:50%;
+  background:white;
+}
+#includeExtraVocab:checked {background:var(--accent);border-color:var(--accent)}
+#includeExtraVocab:checked::before {transform:translateX(16px)}
+#includeExtraVocab:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+#extraVocabCount {margin-left:auto;color:var(--accent);font-variant-numeric:tabular-nums}

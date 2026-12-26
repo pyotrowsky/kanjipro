@@ -460,18 +460,13 @@ def build():
     for source_type, rows in (("triple_cards", old_rows), ("triple_cards_new", new_rows)):
         for r in rows:
             tags = r.get("tags") or ""
-            is_classifier = "Klasyfikator::Rodzina::" in tags
-            if is_classifier:
+            pair = parse_lesson(tags)
+            if pair is None and "Klasyfikator::Rodzina::" in tags:
                 pair = classifier_lesson(tags, kanji_intro)
                 if pair is None:
                     excluded_unintroduced_classifiers += 1
                     continue
                 assigned_classifiers += 1
-            else:
-                pair = parse_lesson(tags)
-            if not pair:
-                issues.append({"type": "vocab_missing_lesson", "note_id": r.get("note_id", ""), "value": r.get("Kanji", ""), "details": r.get("tags", "")})
-                continue
 
             note_id = str(r.get("note_id", ""))
             furi_field = "ExpressionNew" if source_type == "triple_cards" else "Expression"
@@ -507,6 +502,11 @@ def build():
                     "details": f"furigana_plain={plain}; markup={markup}; source_markup={raw_markup}",
                 })
 
+            # Untagged vocabulary can be practiced with any of its taught kanji.
+            # The first introduction supplies dictionary sorting metadata only.
+            if pair is None:
+                first = min((kanji_intro[ch] for ch in tracked), key=lambda k: k["lesson_order"])
+                pair = first["book"], first["chapter"]
             lo = lesson_obj(pair)
             rec = {
                 "note_id": note_id,

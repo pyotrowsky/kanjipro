@@ -83,7 +83,8 @@ Nie otwieraj `index.html` bezpośrednio przez `file://`, ponieważ przeglądarka
 
 ## Reguły generatora
 
-- Klasyfikatory z tagiem `Klasyfikator::Rodzina::…` trafiają do lekcji wprowadzającej kanji rodziny. Jeśli rodzina zawiera kilka kanji, używana jest najpóźniejsza lekcja, a wpis jest pomijany, gdy któregokolwiek znaku brakuje w kursie. Rodziny bez kanji są pomijane.
+- Domyślnie pula zawiera tylko słówka z tagiem `DokiN-M`. Opcja „Słówka spoza podręczników” włącza wpisy bez tego tagu dla wybranych kanji. Dla klasyfikatorów liczy się znak rodziny, więc np. 一足 trafia do 足, a nie do 一.
+- Klasyfikatory bez tagu Doki z tagiem `Klasyfikator::Rodzina::…` trafiają do lekcji wprowadzającej kanji rodziny. Jeśli rodzina zawiera kilka kanji, używana jest najpóźniejsza lekcja, a wpis jest pomijany, gdy któregokolwiek znaku brakuje w kursie. Rodziny bez kanji są pomijane.
 - `KnownKanji` jest całkowicie ignorowane.
 - `imports/kanji.csv` jest jedynym źródłem informacji, które kanji należą do kursu i w którym rozdziale są wprowadzane.
 - Słówko zostaje tylko wtedy, gdy zawiera przynajmniej jedno kanji z kursu.

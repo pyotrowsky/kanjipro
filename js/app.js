@@ -10,7 +10,7 @@ import {createQuizFocusController,bindQuizSessionStart} from './quiz-focus.js';
 import {createPrivateAudioLibrary} from './anki-audio.js';
 import {createAppUpdater} from './app-update.js';
 import {createQuizActionGuard} from './quiz-action-guard.js';
-const UI_RESPONSE = await fetch('./data/ui.pl.json?v=3.45', { cache: 'no-store' });
+const UI_RESPONSE = await fetch('./data/ui.pl.json?v=3.46', { cache: 'no-store' });
 if (!UI_RESPONSE.ok) throw new Error(`UI strings HTTP ${UI_RESPONSE.status}`);
 const UI = await UI_RESPONSE.json();
 function t(path, vars={}){let value=path.split('.').reduce((o,k)=>o?.[k],UI);if(typeof value!=='string')return path;return value.replace(/\{(\w+)\}/g,(_,k)=>vars[k]??'')}
@@ -138,9 +138,37 @@ function initExampleFuriganaSettings(){
 }
 initExampleFuriganaSettings();
 
-const DB = await fetch('./data/kanji_quiz_database.json?v=3.45', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(t('errors.database_load',{status:r.status})); return r.json(); });
+const DB = await fetch('./data/kanji_quiz_database.json?v=3.46', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(t('errors.database_load',{status:r.status})); return r.json(); });
 const $=s=>document.querySelector(s);const setup=$('#setup'),reviewBank=$('#reviewBank'),quiz=$('#quiz'),finished=$('#finished'),promptEl=$('#prompt'),promptHint=$('#promptHint'),typeEl=$('#quizType'),progressEl=$('#progress'),input=$('#answer'),submit=$('#submit'),feedback=$('#feedback'),answerNotice=$('#answerNotice'),correctEl=$('#correct'),wrongEl=$('#wrong'),leftEl=$('#left'),lessonGrid=$('#lessonGrid'),kanjiGroups=$('#kanjiGroups'),kanjiSelectionSummary=$('#kanjiSelectionSummary'),sessionPreview=$('#sessionPreview'),vocabLimit=$('#vocabLimit'),furiganaChapterControls=$('#furiganaChapterControls'),furiganaLessonSelect=$('#furiganaLessonSelect'),furiganaHelp=$('#furiganaHelp'),inputModeHelp=$('#inputModeHelp'),reviewCard=$('#reviewCard'),reviewCardCount=$('#reviewCardCount'),reviewBankCount=$('#reviewBankCount'),reviewBankList=$('#reviewBankList'),finishTitle=$('#finishTitle');
 const dictionary=$('#dictionary'),dictionaryBrowse=$('#dictionaryBrowse'),dictionaryDetail=$('#dictionaryDetail'),dictList=$('#dictList'),dictSearch=$('#dictSearch'),dictLessonFilter=$('#dictLessonFilter'),dictStatusFilter=$('#dictStatusFilter'),dictRssSort=$('#dictRssSort'),dictCount=$('#dictCount'),dictMore=$('#dictMore'),dictDetailContent=$('#dictDetailContent'),navPractice=$('#navPractice'),navDictionary=$('#navDictionary'),dictTabKanji=$('#dictTabKanji'),dictTabVocab=$('#dictTabVocab');
+// Keep the full database and note IDs intact for audio, history and sync.
+// Classifiers belong to the family kanji, never to incidental numerals.
+const extraVocabSwitch=$('#includeExtraVocab')??document.createElement('input');
+const extraVocabCount=$('#extraVocabCount')??document.createElement('strong');
+function vocabularyTargets(word){
+  const tags=word.source_tags||'';
+  if(/\bDoki\d+-\d+\b/u.test(tags))return null;
+  const family=tags.match(/(?:^|\s)Klasyfikator::Rodzina::(\S+)/u)?.[1];
+  const tracked=word.tracked_kanji||word.all_kanji||[];
+  return family?tracked.filter(k=>family.includes(k)):tracked
+}
+const extraTargets=new Map();
+for(const word of DB.vocabulary){
+  const targets=vocabularyTargets(word);
+  if(targets)extraTargets.set(word,targets)
+}
+function vocabularyEnabled(word){
+  return extraVocabSwitch.checked||!extraTargets.has(word)
+}
+function vocabularyKanji(word){
+  return extraTargets.get(word)??word.all_kanji??[]
+}
+function matchesKanji(word,character){
+  return vocabularyEnabled(word)&&vocabularyKanji(word).includes(character)
+}
+function vocabLessonLabel(word){
+  return extraTargets.has(word)?t('vocab.extra_label'):t('dictionary.lesson',{lesson:word.lesson})
+}
 const privateAudio=createPrivateAudioLibrary(DB.vocabulary,DB.kanji);
 function privateAudioButton(id,compact=false){
   if(!privateAudio.has(id))return '';
@@ -499,7 +527,7 @@ function dictionaryKanjiResults(){
 }
 function dictionaryVocabResults(){
   const terms=dictionarySearchTerms(dictSearch?.value),filter=dictLessonFilter?.value||'all',status=dictStatusFilter?.value||'all',order=dictRssSort?.value||'default';
-  const filtered=DB.vocabulary.filter(v=>dictionaryLessonMatch(v,filter)&&dictionaryStatusMatch(v,status)&&includesDictionaryQuery([
+  const filtered=DB.vocabulary.filter(v=>vocabularyEnabled(v)&&dictionaryLessonMatch(v,filter)&&dictionaryStatusMatch(v,status)&&includesDictionaryQuery([
     v.surface,v.display_surface,v.reading,v.romaji,v.polish,...(v.accepted_readings||[])
   ],terms));
   if(order==='default')return filtered;
@@ -518,7 +546,7 @@ function dictionaryEntryButton(type,index,body){
   return '<button class="dictionary-item" type="button" data-dict-type="'+esc(type)+'" data-dict-index="'+Number(index)+'">'+body+'</button>'
 }
 function dictionaryKanjiListItem(k){
-  const idx=DB.kanji.indexOf(k),relatedCount=DB.vocabulary.filter(v=>(v.all_kanji||[]).includes(k.character)).length;
+  const idx=DB.kanji.indexOf(k),relatedCount=DB.vocabulary.filter(v=>matchesKanji(v,k.character)).length;
   return dictionaryEntryButton('kanji',idx,'<span class="dictionary-kanji">'+esc(k.character)+'</span><span class="dictionary-item-copy"><b>'+esc(k.polish||'—')+'</b><small>'+esc(t('dictionary.lesson',{lesson:k.lesson}))+' · '+relatedCount+' '+esc(t('dictionary.tab_vocab').toLowerCase())+'</small></span>')
 }
 function dictionaryVocabBadge(v){
@@ -536,7 +564,7 @@ function dictionarySpeedBadge(v,baseline,showUnrated=false){
 }
 function dictionaryVocabListItem(v,baseline){
   const idx=DB.vocabulary.indexOf(v),reading=(v.accepted_readings?.length?v.accepted_readings:[v.reading]).filter(Boolean).join(' / ');
-  return dictionaryEntryButton('vocab',idx,'<span class="dictionary-word"><b>'+esc(v.display_surface||v.surface)+'</b><span>'+esc(reading)+'</span></span><span class="dictionary-item-copy"><b>'+esc(v.polish||'—')+'</b><small>'+esc(t('dictionary.lesson',{lesson:v.lesson}))+'</small></span>'+dictionaryVocabBadge(v)+dictionarySpeedBadge(v,baseline))
+  return dictionaryEntryButton('vocab',idx,'<span class="dictionary-word"><b>'+esc(v.display_surface||v.surface)+'</b><span>'+esc(reading)+'</span></span><span class="dictionary-item-copy"><b>'+esc(v.polish||'—')+'</b><small>'+esc(vocabLessonLabel(v))+'</small></span>'+dictionaryVocabBadge(v)+dictionarySpeedBadge(v,baseline))
 }
 function renderDictionary(){
   if(!dictList)return;
@@ -744,7 +772,7 @@ async function loadStrokeOrder(k){
 }
 function openKanjiDetail(k,index=DB.kanji.indexOf(k),pushHistory=true){
   if(!k)return;
-  const related=DB.vocabulary.filter(v=>(v.all_kanji||[]).includes(k.character)).sort((a,b)=>(a.lesson_order||0)-(b.lesson_order||0)||(a.surface||'').localeCompare(b.surface||'','ja'));
+  const related=DB.vocabulary.filter(v=>matchesKanji(v,k.character)).sort((a,b)=>(a.lesson_order||0)-(b.lesson_order||0)||(a.surface||'').localeCompare(b.surface||'','ja'));
   const on=(k.onyomi_display||k.onyomi||[]).join('、')||'—',kun=(k.kunyomi_display||k.kunyomi||[]).join('、')||'—';
   const relatedHtml=related.length?related.map(dictionaryVocabListItem).join(''):'<div class="dictionary-empty">'+esc(t('dictionary.no_related_vocab'))+'</div>';
   dictDetailContent.innerHTML=
@@ -849,7 +877,7 @@ function openVocabDetail(v,index=DB.vocabulary.indexOf(v),pushHistory=true){
       '<div class="dictionary-detail-reading">'+esc(readings)+'</div>'+
       privateAudioButton(dictionaryVocabId(v))+
       '<div class="dictionary-detail-meaning">'+esc(v.polish||'—')+'</div>'+
-      '<div class="dictionary-detail-lesson">'+esc(t('dictionary.lesson',{lesson:v.lesson}))+'</div>'+
+      '<div class="dictionary-detail-lesson">'+esc(vocabLessonLabel(v))+'</div>'+
       '<div class="dictionary-detail-status">'+dictionaryVocabBadge(v)+dictionarySpeedBadge(v,personalBaseline,true)+'</div>'+
       kanjiLinks+
       dictionaryExampleHtml(v)+
@@ -875,7 +903,7 @@ function dictionaryVocabQuestion(v){
   return{question_id:'DICT:'+stableId,persistent_id:stableId,persistent_surface:v.surface,persistent_note_id:noteId||null,learning_id:stableId,type:'vocabulary',prompt:visible,prompt_html:esc(visible),accepted_answers:[...answers],answer_display:[...answers],meanings:v.polish?[v.polish]:[],target_kanji:[...(v.all_kanji||[])]}
 }
 function dictionaryPracticeItems(k){
-  return DB.vocabulary.filter(v=>(v.all_kanji||[]).includes(k.character)).map(dictionaryVocabQuestion).filter(q=>q.accepted_answers.length)
+  return DB.vocabulary.filter(v=>matchesKanji(v,k.character)).map(dictionaryVocabQuestion).filter(q=>q.accepted_answers.length)
 }
 function startDictionaryKanjiPractice(index){
   const k=DB.kanji[Number(index)];if(!k)return;
@@ -955,8 +983,10 @@ function resolveMistakeQuestion(rec){
   if(rec.type==='vocabulary'){
     const noteId=rec.persistent_note_id||(String(rec.id).startsWith('VOCAB_NOTE:')?String(rec.id).slice(11):null);
     const surface=rec.persistent_surface||(String(rec.id).startsWith('VOCAB:')?String(rec.id).slice(6):null);
-    const rows=noteId?DB.vocabulary.filter(v=>String(v.note_id||v.source_note_id||'')===String(noteId)):DB.vocabulary.filter(v=>v.surface===surface);
-    if(!rows.length)return null;
+    const matches=noteId?DB.vocabulary.filter(v=>String(v.note_id||v.source_note_id||'')===String(noteId)):DB.vocabulary.filter(v=>v.surface===surface);
+    if(!matches.length)return null;
+    const rows=matches.filter(vocabularyEnabled);
+    if(!rows.length)return {excluded:true};
     const accepted=[],display=[],meanings=[],targets=new Set(rec.target_kanji||[]);
     for(const v of rows){for(const a of (v.accepted_readings?.length?v.accepted_readings:[v.reading])){if(a&&!accepted.includes(a))accepted.push(a);if(a&&!display.includes(a))display.push(a)}if(v.polish&&!meanings.includes(v.polish))meanings.push(v.polish);if(!targets.size)for(const k of (v.all_kanji||[]))targets.add(k)}
     if(!accepted.length)return null;
@@ -967,7 +997,7 @@ function resolveMistakeQuestion(rec){
 }
 function resolvedMistakeEntries(){
   const out=[];let changed=false;
-  for(const [id,rec] of mistakeBank){const q=resolveMistakeQuestion(rec);if(!q){mistakeBank.delete(id);changed=true;continue}out.push({record:rec,question:q})}
+  for(const [id,rec] of mistakeBank){const q=resolveMistakeQuestion(rec);if(q?.excluded)continue;if(!q){mistakeBank.delete(id);changed=true;continue}out.push({record:rec,question:q})}
   if(changed)saveMistakeBank();
   return out.sort((a,b)=>(b.record.wrong_count||0)-(a.record.wrong_count||0)||(b.record.last_wrong_at||0)-(a.record.last_wrong_at||0))
 }
@@ -999,7 +1029,7 @@ function reviewQuestions(){return resolvedMistakeEntries().map(x=>({...x.questio
 function learningReviewTotal(){return Object.values(learningStats).reduce((sum,s)=>sum+Math.max(0,Number(s?.reviews)||0),0)}
 function renderDataBackupSummary(){const el=$('#dataBackupSummary');if(!el)return;el.textContent=t('settings.data_summary',{items:Object.keys(learningStats).length,reviews:learningReviewTotal(),mistakes:mistakeBank.size})}
 function setDataBackupStatus(key){const el=$('#dataBackupStatus');if(!el)return;if(!key){el.classList.add('hidden');el.textContent='';return}el.textContent=t(key);el.classList.remove('hidden')}
-function backupPayload(){return{format:'wsjj-kanji-pro-backup',schema_version:1,app_version:'3.45',exported_at:new Date().toISOString(),data:{learning_stats:learningStats,mistake_bank:Object.fromEntries(mistakeBank),settings:{theme:savedAppTheme(),font:savedFontProfile(),answer_mode:savedAnswerMode(),stroke_animation_mode:savedStrokeAnimationMode(),example_furigana_visible:exampleFuriganaVisible,show_vocab_timer:savedVocabTimerVisible(),auto_audio_after_answer:savedAutoAudio(),session_prefs:loadSessionPrefs()}}}}
+function backupPayload(){return{format:'wsjj-kanji-pro-backup',schema_version:1,app_version:'3.46',exported_at:new Date().toISOString(),data:{learning_stats:learningStats,mistake_bank:Object.fromEntries(mistakeBank),settings:{theme:savedAppTheme(),font:savedFontProfile(),answer_mode:savedAnswerMode(),stroke_animation_mode:savedStrokeAnimationMode(),example_furigana_visible:exampleFuriganaVisible,show_vocab_timer:savedVocabTimerVisible(),auto_audio_after_answer:savedAutoAudio(),session_prefs:loadSessionPrefs()}}}}
 function exportLearningData(){const json=JSON.stringify(backupPayload(),null,2),blob=new Blob([json],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a'),date=new Date().toISOString().slice(0,10);a.href=url;a.download=`wsjj-kanji-pro-backup-${date}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setDataBackupStatus('settings.export_done')}
 async function importLearningData(file){
   if(!file)return;if(file.size>10*1024*1024){setDataBackupStatus('settings.import_invalid');return}
@@ -1047,11 +1077,14 @@ function collectSessionPrefs(){return{
   lessons:[...document.querySelectorAll('#lessonGrid input:checked')].map(x=>x.value),
   modes:[...document.querySelectorAll('.mode input:checked')].map(x=>x.value),
   sessionFocus:sessionFocus(),
+  includeExtraVocab:extraVocabSwitch.checked,
   vocabLimitMode:document.querySelector('input[name="vocabLimitMode"]:checked')?.value||'all',
   vocabLimit:Math.max(1,parseInt(vocabLimit?.value,10)||40)
 }}
 function saveSessionPrefs(){sessionPrefs=collectSessionPrefs();try{localStorage.setItem(SESSION_PREFS_KEY,JSON.stringify(sessionPrefs))}catch{}}
-function restoreSessionControls(){const focus=sessionPrefs.sessionFocus==='slow'?'slow':'normal';const focusRadio=document.querySelector('input[name="sessionFocus"][value="'+focus+'"]');if(focusRadio)focusRadio.checked=true;if(Array.isArray(sessionPrefs.modes)){const allowed=new Set(['onyomi','kunyomi','vocabulary']);const saved=sessionPrefs.modes.filter(x=>allowed.has(x));document.querySelectorAll('.mode input').forEach(x=>x.checked=saved.includes(x.value))}const limitMode=sessionPrefs.vocabLimitMode==='limit'?'limit':sessionPrefs.vocabLimitMode==='all'?'all':null;if(limitMode){const radio=document.querySelector(`input[name="vocabLimitMode"][value="${limitMode}"]`);if(radio)radio.checked=true}if(Number.isFinite(Number(sessionPrefs.vocabLimit))&&Number(sessionPrefs.vocabLimit)>0)vocabLimit.value=String(Math.floor(Number(sessionPrefs.vocabLimit)));vocabLimit.disabled=document.querySelector('input[name="vocabLimitMode"]:checked')?.value!=='limit'}
+function restoreSessionControls(){
+  extraVocabSwitch.checked=sessionPrefs.includeExtraVocab===true;
+  const focus=sessionPrefs.sessionFocus==='slow'?'slow':'normal';const focusRadio=document.querySelector('input[name="sessionFocus"][value="'+focus+'"]');if(focusRadio)focusRadio.checked=true;if(Array.isArray(sessionPrefs.modes)){const allowed=new Set(['onyomi','kunyomi','vocabulary']);const saved=sessionPrefs.modes.filter(x=>allowed.has(x));document.querySelectorAll('.mode input').forEach(x=>x.checked=saved.includes(x.value))}const limitMode=sessionPrefs.vocabLimitMode==='limit'?'limit':sessionPrefs.vocabLimitMode==='all'?'all':null;if(limitMode){const radio=document.querySelector(`input[name="vocabLimitMode"][value="${limitMode}"]`);if(radio)radio.checked=true}if(Number.isFinite(Number(sessionPrefs.vocabLimit))&&Number(sessionPrefs.vocabLimit)>0)vocabLimit.value=String(Math.floor(Number(sessionPrefs.vocabLimit)));vocabLimit.disabled=document.querySelector('input[name="vocabLimitMode"]:checked')?.value!=='limit'}
 let furiganaChapterManual=false;
 function selectedLessons(){return[...document.querySelectorAll('#lessonGrid input:checked')].map(x=>lessonMap.get(x.value)).filter(Boolean).sort((a,b)=>a.lesson_order-b.lesson_order)}
 function sessionFocus(){const selected=document.querySelector('input[name="sessionFocus"]:checked');return selected?.value==='slow'&&!selected.disabled?'slow':'normal'}
@@ -1082,7 +1115,11 @@ function renderLessonGrid(){lessonGrid.innerHTML='';const firstLesson=DB.quiz_le
 function renderKanjiGroups(preserve=true){const old=preserve?selectedKanji():new Set();const oldVisible=new Set([...document.querySelectorAll('#kanjiGroups input')].map(x=>x.value));kanjiGroups.innerHTML='';for(const l of selectedLessons()){const block=document.createElement('div');const title=document.createElement('div');title.className='kanji-group-title';title.textContent=t('setup.kanji_group',{book:l.book,chapter:l.chapter});const grid=document.createElement('div');grid.className='kanji-grid';for(const k of l.target_kanji){const lab=document.createElement('label');lab.className='kanji-chip';const inp=document.createElement('input');inp.type='checkbox';inp.value=k;inp.checked=oldVisible.has(k)?old.has(k):true;const span=document.createElement('span');span.textContent=k;inp.addEventListener('change',()=>{syncKanjiToggle();setDefaultFuriganaChapter();updatePreview()});lab.append(inp,span);grid.appendChild(lab)}block.append(title,grid);kanjiGroups.appendChild(block)}syncKanjiToggle();setDefaultFuriganaChapter();updatePreview()}
 function setLessons(v){document.querySelectorAll('#lessonGrid input').forEach(x=>x.checked=v);renderKanjiGroups(false);syncBookStatuses();saveSessionPrefs()}function setAllKanji(v){document.querySelectorAll('#kanjiGroups input').forEach(x=>x.checked=v);syncKanjiToggle();setDefaultFuriganaChapter();updatePreview()}function toggleLessons(){const inputs=[...document.querySelectorAll('#lessonGrid input')],all=inputs.length>0&&inputs.every(x=>x.checked);setLessons(!all)}function toggleKanji(){const inputs=[...document.querySelectorAll('#kanjiGroups input')],all=inputs.length>0&&inputs.every(x=>x.checked);setAllKanji(!all)}
 function renderVocab(v,targets,known){let html=esc(v.pattern_prefix||''),unsafe=false;for(const seg of (v.furigana_segments||[])){if(!seg.reading){html+=esc(seg.text);continue}const chars=seg.kanji||[];const show=chars.some(k=>!known.has(k));if(show&&chars.some(k=>targets.has(k)))unsafe=true;html+=show?`<ruby>${esc(seg.text)}<rt>${esc(seg.reading)}</rt></ruby>`:esc(seg.text)}html+=esc(v.pattern_suffix||'');return{html,unsafe}}
-function buildVocabPool(){const targets=selectedKanji(),order=vocabMaxOrder(),known=furiganaKnownSet();if(!targets.size||!order||!known)return[];const grouped=new Map();for(const v of DB.vocabulary){if((v.lesson_order||0)>order)continue;if(!(v.all_kanji||[]).some(k=>targets.has(k)))continue;const r=renderVocab(v,targets,known);if(r.unsafe)continue;const visibleSurface=v.display_surface||v.surface,noteId=String(v.note_id||v.source_note_id||'').trim(),key=(noteId||v.surface)+'\u0000'+visibleSurface+'\u0000'+r.html;let q=grouped.get(key);if(!q){const stableId=noteId?`VOCAB_NOTE:${noteId}`:`VOCAB:${v.surface}|${[...(v.accepted_readings?.length?v.accepted_readings:[v.reading])].map(hira).filter(Boolean).sort().join('/')}`;q={question_id:`VOCAB:${key}`,persistent_id:stableId,persistent_surface:v.surface,persistent_note_id:noteId||null,learning_id:stableId,type:'vocabulary',prompt:visibleSurface,prompt_html:r.html,accepted_answers:[],answer_display:[],meanings:[],target_kanji:[]};grouped.set(key,q)}for(const a of (v.accepted_readings?.length?v.accepted_readings:[v.reading]))if(a&&!q.accepted_answers.includes(a))q.accepted_answers.push(a);for(const a of (v.accepted_readings?.length?v.accepted_readings:[v.reading]))if(a&&!q.answer_display.includes(a))q.answer_display.push(a);if(v.polish&&!q.meanings.includes(v.polish))q.meanings.push(v.polish);for(const k of (v.all_kanji||[]))if(targets.has(k)&&!q.target_kanji.includes(k))q.target_kanji.push(k)}const out=[...grouped.values()],byPrompt=new Map();for(const q of out){const sig=[...q.accepted_answers].map(hira).filter(Boolean).sort().join('/');if(!byPrompt.has(q.prompt))byPrompt.set(q.prompt,new Set());byPrompt.get(q.prompt).add(sig)}for(const q of out){if((byPrompt.get(q.prompt)?.size||0)>1)q.disambiguation=q.meanings.join(' · ')}return out}
+function buildVocabPool(){const targets=selectedKanji(),order=vocabMaxOrder(),known=furiganaKnownSet();if(!targets.size||!order||!known)return[];const grouped=new Map();for(const v of DB.vocabulary){
+  if(!vocabularyEnabled(v)||(v.lesson_order||0)>order)continue;
+  const matched=vocabularyKanji(v);
+  if(!matched.some(k=>targets.has(k)))continue;
+  const r=renderVocab(v,targets,known);if(r.unsafe)continue;const visibleSurface=v.display_surface||v.surface,noteId=String(v.note_id||v.source_note_id||'').trim(),key=(noteId||v.surface)+'\u0000'+visibleSurface+'\u0000'+r.html;let q=grouped.get(key);if(!q){const stableId=noteId?`VOCAB_NOTE:${noteId}`:`VOCAB:${v.surface}|${[...(v.accepted_readings?.length?v.accepted_readings:[v.reading])].map(hira).filter(Boolean).sort().join('/')}`;q={extra:extraTargets.has(v),question_id:`VOCAB:${key}`,persistent_id:stableId,persistent_surface:v.surface,persistent_note_id:noteId||null,learning_id:stableId,type:'vocabulary',prompt:visibleSurface,prompt_html:r.html,accepted_answers:[],answer_display:[],meanings:[],target_kanji:[]};grouped.set(key,q)}for(const a of (v.accepted_readings?.length?v.accepted_readings:[v.reading]))if(a&&!q.accepted_answers.includes(a))q.accepted_answers.push(a);for(const a of (v.accepted_readings?.length?v.accepted_readings:[v.reading]))if(a&&!q.answer_display.includes(a))q.answer_display.push(a);if(v.polish&&!q.meanings.includes(v.polish))q.meanings.push(v.polish);for(const k of matched)if(targets.has(k)&&!q.target_kanji.includes(k))q.target_kanji.push(k)}const out=[...grouped.values()],byPrompt=new Map();for(const q of out){const sig=[...q.accepted_answers].map(hira).filter(Boolean).sort().join('/');if(!byPrompt.has(q.prompt))byPrompt.set(q.prompt,new Set());byPrompt.get(q.prompt).add(sig)}for(const q of out){if((byPrompt.get(q.prompt)?.size||0)>1)q.disambiguation=q.meanings.join(' · ')}return out}
 function buildReadingPools(){const targets=selectedKanji();const on=[],kun=[];for(const k of DB.kanji){if(!targets.has(k.character))continue;if(k.onyomi_accepted?.length)on.push({question_id:`ON:${k.character}`,persistent_id:`ON:${k.character}`,type:'onyomi',prompt:k.character,prompt_html:esc(k.character),accepted_answers:k.onyomi_accepted,answer_display:k.onyomi_display||k.onyomi,meanings:k.polish?[k.polish]:[],target_kanji:[k.character]});if(k.kunyomi_accepted?.length)kun.push({question_id:`KUN:${k.character}`,persistent_id:`KUN:${k.character}`,type:'kunyomi',prompt:k.character,prompt_html:esc(k.character),accepted_answers:k.kunyomi_accepted,answer_display:k.kunyomi_display||k.kunyomi,meanings:k.polish?[k.polish]:[],target_kanji:[k.character]})}return{on,kun}}
 function desiredVocabCount(poolLen){const mode=document.querySelector('input[name="vocabLimitMode"]:checked')?.value||'all';if(mode==='all')return poolLen;const n=Math.max(1,parseInt(vocabLimit.value,10)||1);return Math.min(n,poolLen)}
 function slowVocabSelection(items=buildVocabPool(),baseline=personalRssBaseline()){
@@ -1090,7 +1127,7 @@ function slowVocabSelection(items=buildVocabPool(),baseline=personalRssBaseline(
   return selectedSlowWords(items.map(item=>({item,profile:wordRssProfile(learningStatsFor(item),baseline.mode)})),baseline.slow_cutoff_ms)
 }
 function slowVocabPool(items=buildVocabPool()){return slowVocabSelection(items).items}
-function poolCounts(){const r=buildReadingPools(),v=buildVocabPool();return{on:r.on.length,kun:r.kun.length,v:v.length,vChosen:desiredVocabCount(v.length),vUnpracticed:v.filter(q=>Math.max(0,Number(learningStatsFor(q)?.reviews)||0)===0).length}}
+function poolCounts(v=buildVocabPool()){const r=buildReadingPools();return{on:r.on.length,kun:r.kun.length,v:v.length,vChosen:desiredVocabCount(v.length),vUnpracticed:v.filter(q=>Math.max(0,Number(learningStatsFor(q)?.reviews)||0)===0).length}}
 function unpracticedVocabLabel(count){const few=count===1||(count%10>=2&&count%10<=4&&(count%100<12||count%100>14));return t(few?'vocab.preview_unpracticed_few':'vocab.preview_unpracticed_many',{count})}
 function updateSlowFocusAvailability(){
   const baseline=personalRssBaseline();
@@ -1114,7 +1151,14 @@ function updateSlowFocusAvailability(){
   }
   return baseline;
 }
-function updatePreview(){updateSlowFocusAvailability();const focusNote=$('#sessionFocusNote');if(focusNote)focusNote.textContent=t(sessionFocus()==='slow'?'setup.session_focus_note_slow':'setup.session_focus_note_normal');const ls=selectedLessons(),ks=selectedKanji(),m=selectedModes();if(kanjiSelectionSummary)kanjiSelectionSummary.textContent=t('setup.kanji_selected',{count:ks.size});if(sessionFocus()==='slow'){const baseline=personalRssBaseline(),slow=slowVocabSelection(buildVocabPool(),baseline);sessionPreview.textContent=!baseline.slow_ready?t('setup.slow_needs_baseline',{count:baseline.slow_words,required:SLOW_PRACTICE_MIN_WORDS,sessions:baseline.slow_sessions,days:baseline.slow_days}):!slow.items.length?t('setup.slow_no_selected',{measured:slow.measured,required:4}):t(slow.source==='local'?'setup.slow_preview_local':'setup.slow_preview',{count:Math.min(slow.items.length,desiredVocabCount(slow.items.length)),total:slow.items.length});return}if(kanjiSelectionSummary)kanjiSelectionSummary.textContent=t('setup.kanji_selected',{count:ks.size});const c=poolCounts();const pieces=[];if(m.includes('onyomi'))pieces.push(t('vocab.preview_on',{count:c.on}));if(m.includes('kunyomi'))pieces.push(t('vocab.preview_kun',{count:c.kun}));if(m.includes('vocabulary')){const label=c.vChosen===c.v?t('vocab.preview_vocab_all',{count:c.v}):t('vocab.preview_vocab_limited',{chosen:c.vChosen,total:c.v});pieces.push(label+' '+unpracticedVocabLabel(c.vUnpracticed))}sessionPreview.textContent=ls.length?t('vocab.preview',{lessons:ls.length,kanji:ks.size,session:pieces.join(' · ')||t('vocab.preview_no_mode')}):t('vocab.preview_no_lessons')}
+function updatePreview(){
+  const baseline=updateSlowFocusAvailability();
+  const pool=buildVocabPool();
+  const slowSelection=sessionFocus()==='slow'?slowVocabSelection(pool,baseline):null;
+  const extras=(slowSelection?.items??pool).filter(q=>q.extra).length;
+  const showExtras=extraVocabSwitch.checked&&(slowSelection||selectedModes().includes('vocabulary'));
+  extraVocabCount.textContent=showExtras?'+'+extras:'';
+  const focusNote=$('#sessionFocusNote');if(focusNote)focusNote.textContent=t(sessionFocus()==='slow'?'setup.session_focus_note_slow':'setup.session_focus_note_normal');const ls=selectedLessons(),ks=selectedKanji(),m=selectedModes();if(kanjiSelectionSummary)kanjiSelectionSummary.textContent=t('setup.kanji_selected',{count:ks.size});if(sessionFocus()==='slow'){const slow=slowSelection;sessionPreview.textContent=!baseline.slow_ready?t('setup.slow_needs_baseline',{count:baseline.slow_words,required:SLOW_PRACTICE_MIN_WORDS,sessions:baseline.slow_sessions,days:baseline.slow_days}):!slow.items.length?t('setup.slow_no_selected',{measured:slow.measured,required:4}):t(slow.source==='local'?'setup.slow_preview_local':'setup.slow_preview',{count:Math.min(slow.items.length,desiredVocabCount(slow.items.length)),total:slow.items.length});return}if(kanjiSelectionSummary)kanjiSelectionSummary.textContent=t('setup.kanji_selected',{count:ks.size});const c=poolCounts(pool);const pieces=[];if(m.includes('onyomi'))pieces.push(t('vocab.preview_on',{count:c.on}));if(m.includes('kunyomi'))pieces.push(t('vocab.preview_kun',{count:c.kun}));if(m.includes('vocabulary')){const label=c.vChosen===c.v?t('vocab.preview_vocab_all',{count:c.v}):t('vocab.preview_vocab_limited',{chosen:c.vChosen,total:c.v});pieces.push(label+' '+unpracticedVocabLabel(c.vUnpracticed))}sessionPreview.textContent=ls.length?t('vocab.preview',{lessons:ls.length,kanji:ks.size,session:pieces.join(' · ')||t('vocab.preview_no_mode')}):t('vocab.preview_no_lessons')}
 function beginSession(items,kind='normal'){clearVocabTimer();sessionKind=kind;queue=shuffle(items.map(x=>({...x})));sessionVocabTiming=[];sessionRssBaseline=personalRssBaseline();sessionRssId=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);stats={correct:0,wrong:0,attempts:0,initial:queue.length};mistakeLog=new Map();sessionWrongIds=new Set();sessionCreditedIds=new Set();sessionLearningRecordedIds=new Set();releaseHiddenAnswerFocus();setup.classList.add('hidden');reviewBank.classList.add('hidden');finished.classList.add('hidden');dictionary?.classList.add('hidden');quiz.classList.remove('hidden');$('#quit').textContent=t(kind==='review'?'review.quiz_back':kind==='dictionary'?'dictionary.back':'quiz.back');showQuestion();restoreQuizFocusAfterStart()}
 function showSetupScreen(){clearVocabTimer();hideAnswerNotice();quiz.classList.add('hidden');finished.classList.add('hidden');reviewBank.classList.add('hidden');$('#history')?.classList.add('hidden');setup.classList.remove('hidden');setSidebarNav('practice');refreshReviewUI();updatePreview();renderRssProgress()}
 function showReviewBank(){hideAnswerNotice();const entries=refreshReviewUI();if(!entries.length){showSetupScreen();return}setup.classList.add('hidden');quiz.classList.add('hidden');finished.classList.add('hidden');reviewBank.classList.remove('hidden')}
@@ -1279,6 +1323,9 @@ createAppUpdater({version:UI.app.badge,notice:$('#appUpdateBanner'),noticeLabel:
     await firebaseSync?.flush();
   }
 });
+extraVocabSwitch.addEventListener('change',()=>{
+  saveSessionPrefs();updatePreview();refreshReviewUI();renderDictionary()
+});
 renderLessonGrid();renderKanjiGroups(false);restoreSessionControls();populateFuriganaLessons();refreshReviewUI();updatePreview();document.querySelectorAll('.mode input').forEach(x=>x.addEventListener('change',()=>{saveSessionPrefs();updatePreview()}));document.querySelectorAll('input[name="sessionFocus"]').forEach(x=>x.addEventListener('change',()=>{saveSessionPrefs();updatePreview()}));document.querySelectorAll('input[name="vocabLimitMode"]').forEach(x=>x.addEventListener('change',()=>{vocabLimit.disabled=document.querySelector('input[name="vocabLimitMode"]:checked').value!=='limit';saveSessionPrefs();updatePreview()}));document.querySelectorAll('input[name="furiganaMode"]').forEach(x=>x.addEventListener('change',syncFuriganaControls));furiganaLessonSelect.addEventListener('change',()=>{furiganaChapterManual=true;updatePreview()});vocabLimit.addEventListener('input',()=>{saveSessionPrefs();updatePreview()});document.querySelectorAll('input[name="inputMode"]').forEach(x=>x.addEventListener('change',syncInputMode));let answerComposing=false;
 input.addEventListener('compositionstart',()=>{answerComposing=true;markFirstVocabInput()});
 input.addEventListener('beforeinput',e=>{if(e.inputType?.startsWith('insert'))markFirstVocabInput()});
@@ -1322,7 +1369,7 @@ if ('serviceWorker' in navigator) {
   // On iOS this can interrupt module loading or pending IndexedDB writes.
   // The explicit update button controls the next reload after integrity checks.
   const registerWorker=()=>{
-    navigator.serviceWorker.register('./sw.js?v=3.45', { updateViaCache: 'none' }).then(reg => reg.update()).catch(err => {
+    navigator.serviceWorker.register('./sw.js?v=3.46', { updateViaCache: 'none' }).then(reg => reg.update()).catch(err => {
       console.warn('Service worker registration failed:', err);
     });
   };

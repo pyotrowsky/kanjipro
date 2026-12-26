@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "WSJJ Kanji.pro",
-    "badge": "3.45",
+    "badge": "3.46",
     "description": "Ćwicz kanji i słówka. Śledź postępy we własnym tempie."
   },
   "common": {
@@ -73,6 +73,9 @@
     "placeholder_ime": "Wpisz odczyt…"
   },
   "vocab": {
+    "extra": "Słówka spoza podręczników",
+    "extra_help": "Dodaj do wybranych kanji słówka bez tagu Doki, w tym klasyfikatory.",
+    "extra_label": "Poza Doki",
     "title": "Słówka w sesji",
     "all": "Wszystkie",
     "limit": "Limit",
